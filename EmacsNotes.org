@@ -132,7 +132,22 @@ Org mode 由 Carsten Dominik 在 2003 年開始開發，現在已經內建在 Em
 - *文學式程式設計* ：在筆記裡嵌入程式碼區塊，按 =C-c C-c= 直接執行，結果寫回筆記(支援 Python、C、shell 等多種語言)。
 - *匯出* ：同一份 =.org= 可以匯出成 HTML、PDF(透過 LaTeX)、簡報、Markdown。
 
-你現在看到的這個網頁，就是用 Org mode 寫好後匯出成 HTML 的。
+Org 特別適合用來編寫程式相關的教材。在文件裡用 =#+begin_src= 包住一段程式，游標移到上面按 =C-c C-c= ，Emacs 就會執行它，並把結果寫在程式的正下方：
+
+#+begin_example
+,#+begin_src python :results output
+print(sum(range(1, 11)))
+,#+end_src
+
+,#+RESULTS:
+: 55
+#+end_example
+
+說明文字、程式範例、執行結果全部放在同一份文件裡，而且結果是真的跑出來的，不是手動貼上去的，改了程式再按一次就會更新。我的 [[https://letranger.github.io/PythonCourse/][Python 課程講義]] 就是這樣寫的。
+
+這聽起來是不是很像 Google Colab 或 Jupyter Notebook？沒錯，就是同一個概念。不過 Colab 是 2017 年才推出的，而 Org 的這項功能(稱為 Babel)在 2010 年前後就已經內建了，而且不限 Python，同一份文件裡可以混用好幾種語言。早在「筆記本」流行起來之前，Emacs 的使用者就已經這樣寫文件了。
+
+你現在看到的這份文件就是例子：它和我整個教學網站 [[https://letranger.github.io][letranger.github.io]] 上的所有講義，都是先用 Org mode 寫成 =.org= 檔，再按 =C-c C-e h h= 匯出成 HTML 的。我只要專心寫內容，目錄、章節編號、程式碼上色都由 Org 自動產生。
 
 *** Magit：最好用的 Git 介面
 Magit 把 Git 的操作變成一個互動式的畫面：按 =C-x g= 打開狀態頁，接下來每個動作只要按一兩個鍵。
@@ -153,6 +168,8 @@ Magit 把 Git 的操作變成一個互動式的畫面：按 =C-x g= 打開狀態
 
 它最厲害的地方是可以只挑檔案裡的「某幾行」修改來 commit，而且每一步都看得到實際執行的 Git 指令，所以用 Magit 也是學 Git 的好方法。很多人說自己是「為了 Magit 才裝 Emacs」。
 
+這份文件和 [[https://letranger.github.io][letranger.github.io]] 就是這樣上線的：用 Org 寫好、匯出成 HTML 之後，在 Magit 的狀態頁按 =s= 選好檔案、 =c c= 寫下這次改了什麼、 =P p= 推送到 GitHub，網站就更新了。整個流程從寫作到發佈都不用離開 Emacs。
+
 *** TRAMP：把遠端的檔案當成本機的來改
 TRAMP(Transparent Remote Access, Multiple Protocols)內建在 Emacs 裡。開檔的時候把路徑寫成下面的格式，就能直接編輯另一台電腦上的檔案：
 
@@ -164,7 +181,7 @@ C-x C-f /ssh:帳號@主機:/路徑/檔名
 - 在遠端檔案的 buffer 裡開 dired、shell、Magit，也都會自動在遠端執行。
 - 需要管理員權限時可以用 =/sudo::/etc/hosts= 這種寫法。
 
-對要連到學校主機或樹莓派寫程式的同學特別好用。
+也就是說，你可以坐在自己的電腦前，用自己熟悉的 Emacs 遠端連線到伺服器，直接修改上面的設定檔、看記錄檔、執行指令，不必在伺服器上忍受陽春的編輯器。所以 TRAMP 特別適合需要管理伺服器的人；要連到學校主機或樹莓派寫程式的同學也很好用。
 
 * 我最常用的套件
 Emacs 本身只是個起點，真正好用的是「套件」(package)：別人寫好、裝上去就多一項功能的程式。這一章介紹我每天在用的套件，每個都說明它做什麼、我怎麼用、怎麼安裝。
@@ -252,8 +269,8 @@ Emacs 29 之後內建 =use-package=，只要在設定檔 =~/.emacs.d/init.el= �
   | =C-c n j=               | 寫今天的日記               |
   | =M-x org-roam-ui-mode=  | 在瀏覽器打開筆記關聯圖     |
 
-  #+CAPTION: org-roam-ui 畫出的筆記關聯圖，每個點是一則筆記，線是筆記之間的連結(取自 [[https://github.com/org-roam/org-roam-ui][org-roam-ui 的 README]])
-  #+ATTR_HTML: :width 520
+  #+CAPTION: 我的 org-roam-ui 筆記關聯圖：每個點是一則筆記，線是筆記之間的連結，點越大表示連到它的筆記越多
+  #+ATTR_HTML: :width 700
   [[file:images/org-roam-ui.png]]
 - *安裝* ：
   - Doom：在 =packages.el= 加 =(package! org-roam)= 與 =(package! org-roam-ui)= ，再放設定。(Doom 的 =org= 模組也有 =+roam2= 旗標可以直接開。)
