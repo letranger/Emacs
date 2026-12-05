@@ -3,13 +3,13 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2024-01-10 Wed 11:38 -->
+<!-- 2026-12-06 日 00:22 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Emacs notes</title>
 <meta name="author" content="顏永進" />
 <meta name="generator" content="Org Mode" />
-<style>
+<style type="text/css">
   #content { max-width: 60em; margin: auto; }
   .title  { text-align: center;
              margin-bottom: .2em; }
@@ -57,6 +57,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -71,7 +72,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -202,112 +203,1543 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org182ca97">1. Key-binds</a>
+<li><a href="#org697634f">1. Emacs 簡介</a>
 <ul>
-<li><a href="#org24a0327">1.1. tramp</a></li>
-<li><a href="#org06fde3a">1.2. Run all code block in org file</a></li>
+<li><a href="#org5a6dfa6">1.1. Emacs 是什麼</a></li>
+<li><a href="#orgf89c512">1.2. Emacs 與 vi：吵了快五十年的「編輯器之戰」</a></li>
+<li><a href="#org1a858fe">1.3. 「神的編輯器」與「編輯器之神」</a></li>
+<li><a href="#org21a9b80">1.4. 不要問 Emacs 能不能做，要問怎麼用 Emacs 做</a></li>
+<li><a href="#org31dc6bb">1.5. Emacs 的學習曲線</a></li>
+<li><a href="#org0792582">1.6. 三個讓人留在 Emacs 的功能</a></li>
 </ul>
 </li>
-<li><a href="#orge09e208">2. Drawing Diagram</a>
+<li><a href="#org97b1e52">2. 我最常用的套件</a>
 <ul>
-<li><a href="#org20f8ab5">2.1. Ditaa</a></li>
+<li><a href="#orgc51c9e0">2.1. 先看懂兩種安裝方式</a></li>
+<li><a href="#org9ba01d6">2.2. 筆記與寫作</a></li>
+<li><a href="#org81b037e">2.3. 找東西與打字補全</a></li>
+<li><a href="#org117685e">2.4. 編輯</a></li>
+<li><a href="#org077e8b4">2.5. 檔案、Git、終端機與遠端</a></li>
+<li><a href="#org314f9fd">2.6. 寫 Python</a></li>
+<li><a href="#org81df368">2.7. AI 輔助</a></li>
+<li><a href="#org9d1a8be">2.8. 其他</a></li>
 </ul>
 </li>
-<li><a href="#org291072f">3. Multiple-cursors</a>
+<li><a href="#orgec39519">3. Key-binds</a>
 <ul>
-<li><a href="#orgadfcaab">3.1. find all like this</a></li>
+<li><a href="#org48d91c8">3.1. tramp</a></li>
+<li><a href="#org0c70d62">3.2. Run all code block in org file</a></li>
 </ul>
 </li>
-<li><a href="#org441fdfa">4. Open/Edit file</a></li>
-<li><a href="#org89190af">5. Org</a>
+<li><a href="#org09260b6">4. Drawing Diagram</a>
 <ul>
-<li><a href="#org3537ace">5.1. navigation</a></li>
-<li><a href="#org9a635cb">5.2. quick tag</a></li>
-<li><a href="#org342e974">5.3. src-block</a></li>
-<li><a href="#orgc7b90c1">5.4. Drag Imagte to org</a></li>
+<li><a href="#org372424f">4.1. Ditaa</a></li>
 </ul>
 </li>
-<li><a href="#org31a5245">6. Magit</a></li>
-<li><a href="#org2cad5d1">7. GDB</a>
+<li><a href="#org7b935fe">5. Multiple-cursors</a>
 <ul>
-<li><a href="#orgc5a2bf5">7.1. GDB on OS X configuration</a></li>
+<li><a href="#org21459e2">5.1. find all like this</a></li>
 </ul>
 </li>
-<li><a href="#orgbb71d18">8. PTT</a></li>
-<li><a href="#orgcc1d4f0">9. IRC</a>
+<li><a href="#org5c6a3f1">6. Open/Edit file</a></li>
+<li><a href="#org6eac597">7. Org</a>
 <ul>
-<li><a href="#org420e2b4">9.1. 基本操作</a></li>
+<li><a href="#org923e676">7.1. navigation</a></li>
+<li><a href="#orgaa6bd11">7.2. quick tag</a></li>
+<li><a href="#org3b7500e">7.3. src-block</a></li>
+<li><a href="#org296a231">7.4. Drag Imagte to org</a></li>
 </ul>
 </li>
-<li><a href="#org435bd13">10. Operation</a>
+<li><a href="#orgb651cc9">8. Magit</a></li>
+<li><a href="#orga8812b1">9. GDB</a>
 <ul>
-<li><a href="#org8bceabf">10.1. 查 k 一下那些鍵衝突</a></li>
-<li><a href="#orgc73bb02">10.2. C/C++</a></li>
-<li><a href="#org7d12d21">10.3. 檔案</a></li>
-<li><a href="#org9268574">10.4. 游標移動</a></li>
-<li><a href="#orge0bd582">10.5. 關於命令本身的命令</a></li>
-<li><a href="#orge56b5da">10.6. 離開</a></li>
-<li><a href="#orgb134228">10.7. 區塊(region)</a></li>
-<li><a href="#orgbac5f0f">10.8. 檔案緩衝區(buffer)與多重視窗(window)/窗框(frame)</a></li>
-<li><a href="#orgbf696db">10.9. 巨集</a></li>
-<li><a href="#orgbd00b8d">10.10. 說明</a></li>
-<li><a href="#org5bacddc">10.11. 刪除</a></li>
-<li><a href="#org03cba7a">10.12. 搜尋/取代</a></li>
-<li><a href="#org3f7dc74">10.13. 其他</a></li>
-<li><a href="#orgcef4104">10.14. 只適用的命令- F10 功能表 (Menu Bar)</a></li>
-<li><a href="#orgcf0d382">10.15. 取得一 org 檔內所有 linked file 列表</a></li>
+<li><a href="#org9bb0ccd">9.1. GDB on OS X configuration</a></li>
 </ul>
 </li>
-<li><a href="#orgfb8582d">11. Table</a>
+<li><a href="#orgfafc8e7">10. PTT</a></li>
+<li><a href="#org13ee134">11. IRC</a>
 <ul>
-<li><a href="#org42e98e6">11.1. Shrink table in org</a></li>
-<li><a href="#org143b981">11.2. Create fixed column table</a></li>
+<li><a href="#org7535ddc">11.1. 基本操作</a></li>
 </ul>
 </li>
-<li><a href="#org10ff90b">12. Dired</a></li>
-<li><a href="#org336fd37">13. Mail</a>
+<li><a href="#org9fcdd3c">12. Operation</a>
 <ul>
-<li><a href="#org7f8eb5c">13.1. Mu4e</a></li>
+<li><a href="#orgcb4ab2b">12.1. 查 k 一下那些鍵衝突</a></li>
+<li><a href="#org7e76ef1">12.2. C/C++</a></li>
+<li><a href="#org07c4026">12.3. 檔案</a></li>
+<li><a href="#org54d87ab">12.4. 游標移動</a></li>
+<li><a href="#orgae8ce32">12.5. 關於命令本身的命令</a></li>
+<li><a href="#org61662e6">12.6. 離開</a></li>
+<li><a href="#org328de44">12.7. 區塊(region)</a></li>
+<li><a href="#orgc8d3421">12.8. 檔案緩衝區(buffer)與多重視窗(window)/窗框(frame)</a></li>
+<li><a href="#org2cd48f0">12.9. 巨集</a></li>
+<li><a href="#orgd2a93f4">12.10. 說明</a></li>
+<li><a href="#org4a6b283">12.11. 刪除</a></li>
+<li><a href="#orgbb5b33b">12.12. 搜尋/取代</a></li>
+<li><a href="#orge2d62ac">12.13. 其他</a></li>
+<li><a href="#org558d2fe">12.14. 只適用的命令- F10 功能表 (Menu Bar)</a></li>
+<li><a href="#org91a5e5a">12.15. 取得一 org 檔內所有 linked file 列表</a></li>
 </ul>
 </li>
-<li><a href="#orgf97ce4b">14. Writing</a>
+<li><a href="#org0107249">13. Table</a>
 <ul>
-<li><a href="#org5e244e5">14.1. spell</a></li>
+<li><a href="#org1030f4f">13.1. Shrink table in org</a></li>
+<li><a href="#org476d901">13.2. Create fixed column table</a></li>
 </ul>
 </li>
-<li><a href="#org7739bbc">15. GUI</a>
+<li><a href="#orgdc01978">14. Dired</a></li>
+<li><a href="#org944129d">15. Mail</a>
 <ul>
-<li><a href="#org160553f">15.1. spacemacs中,如何为中英文设置不同的字体?</a></li>
-<li><a href="#org290d1e6">15.2. <span class="todo TODO">TODO</span> Xwidgets</a></li>
+<li><a href="#org7c8fed3">15.1. Mu4e</a></li>
 </ul>
 </li>
-<li><a href="#org8309262">16. Theme</a>
+<li><a href="#org6aa3460">16. Writing</a>
 <ul>
-<li><a href="#orgac8a6fe">16.1. Transparent background</a></li>
+<li><a href="#org301e4ca">16.1. spell</a></li>
 </ul>
 </li>
-<li><a href="#orgc3f8e1e">17. nyst</a></li>
-<li><a href="#org552a59a">18. Jupyter</a></li>
-<li><a href="#org3bfa1da">19. Doom</a></li>
-<li><a href="#org136f561">20. Resources&#xa0;&#xa0;&#xa0;<span class="tag"><span class="latex">latex</span></span></a></li>
+<li><a href="#orga271322">17. GUI</a>
+<ul>
+<li><a href="#org1f5fdc7">17.1. spacemacs中,如何为中英文设置不同的字体?</a></li>
+<li><a href="#orgb010a8c">17.2. <span class="todo TODO">TODO</span> Xwidgets</a></li>
+</ul>
+</li>
+<li><a href="#orgdd1134a">18. Theme</a>
+<ul>
+<li><a href="#orge481c24">18.1. Transparent background</a></li>
+</ul>
+</li>
+<li><a href="#orgaf930b8">19. nyst</a></li>
+<li><a href="#org57339b2">20. Jupyter</a></li>
+<li><a href="#org94c73b4">21. Doom</a></li>
+<li><a href="#org94e03e9">22. Resources&nbsp;&nbsp;&nbsp<span class="tag"><span class="latex">latex</span></span></a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org182ca97" class="outline-2">
-<h2 id="org182ca97"><span class="section-number-2">1.</span> Key-binds</h2>
+<a href="https://hits.sh/letranger.github.io/Emacs/EmacsNotes.html/"><img align="right" alt="Hits" src="https://hits.sh/letranger.github.io/Emacs/EmacsNotes.html.svg"/></a>
+<div id="outline-container-org697634f" class="outline-2">
+<h2 id="org697634f"><span class="section-number-2">1.</span> Emacs 簡介</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org24a0327" class="outline-3">
-<h3 id="org24a0327"><span class="section-number-3">1.1.</span> tramp</h3>
+<div id="outline-container-org5a6dfa6" class="outline-3">
+<h3 id="org5a6dfa6"><span class="section-number-3">1.1.</span> Emacs 是什麼</h3>
 <div class="outline-text-3" id="text-1-1">
+<p>
+Emacs 是一個文字編輯器，但更準確的說法是：它是一個「可以用程式改造自己的工作環境」。你在 Emacs 裡按的每一個鍵，背後都是在執行一個用 Emacs Lisp 寫成的函式；這些函式你都看得到原始碼，也都可以改掉、換掉、或自己再寫一個新的。<br />
+</p>
+
+<ul class="org-ul">
+<li>1976 年誕生於 MIT 人工智慧實驗室，最早是 Richard Stallman 與 Guy Steele 等人替 TECO 編輯器整理出來的一組巨集，名字就來自 Editor MACroS。<br /></li>
+<li>1985 年 Stallman 發行 GNU Emacs，核心用 C 寫，其餘幾乎全部用 Emacs Lisp 寫，這也是今天大家說的「Emacs」。<br /></li>
+<li>它是自由軟體，可以在 macOS、Linux、Windows 上執行，到現在仍持續更新。<br /></li>
+</ul>
+
+
+<div id="orgcafabde" class="figure">
+<p><img src="images/emacs-icon.png" alt="emacs-icon.png" width="120" /><br />
+</p>
+<p><span class="figure-number">Figure 1: </span>GNU Emacs 的圖示(作者 Nicolas Petton，GPLv3，取自 <a href="https://commons.wikimedia.org/wiki/File:EmacsIcon.svg">Wikimedia Commons</a>)</p>
+</div>
+
+<p>
+所以學 Emacs 學到的不只是一套快捷鍵，而是一個可以用一輩子、而且會隨著你的需求一起長大的工具。<br />
+</p>
+</div>
+</div>
+<div id="outline-container-orgf89c512" class="outline-3">
+<h3 id="orgf89c512"><span class="section-number-3">1.2.</span> Emacs 與 vi：吵了快五十年的「編輯器之戰」</h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+巧的是，vi 也是 1976 年出生的：Bill Joy 在加州大學柏克萊分校替行編輯器 ex 加上了全螢幕的 visual 模式，就是 vi。1991 年 Bram Moolenaar 發表 Vim (Vi IMproved)，2014 年又有人分支出 Neovim。<br />
+</p>
+
+<p>
+兩個編輯器的設計哲學幾乎相反，於是使用者從 1980 年代吵到現在，這場爭論被稱為 editor war(編輯器之戰)：<br />
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">&nbsp;</th>
+<th scope="col" class="org-left">vi / Vim</th>
+<th scope="col" class="org-left">Emacs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">核心想法</td>
+<td class="org-left">模式切換：一般模式下指令、插入模式打字</td>
+<td class="org-left">沒有模式：隨時都能打字，指令靠組合鍵</td>
+</tr>
+
+<tr>
+<td class="org-left">風格</td>
+<td class="org-left">小而快，只做「編輯」這件事</td>
+<td class="org-left">什麼都能做，編輯只是其中一項</td>
+</tr>
+
+<tr>
+<td class="org-left">按鍵</td>
+<td class="org-left">單鍵為主，如 <code>dd</code> 刪一行</td>
+<td class="org-left">組合鍵為主，如 <code>C-x C-s</code> 存檔</td>
+</tr>
+
+<tr>
+<td class="org-left">擴充語言</td>
+<td class="org-left">Vimscript、Lua(Neovim)</td>
+<td class="org-left">Emacs Lisp</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+雙方互相取笑的經典說法：<br />
+</p>
+
+<ul class="org-ul">
+<li>Vim 使用者說：「Emacs 是一個很棒的作業系統，只可惜少了一個好用的編輯器。」<br /></li>
+<li>也有人把 EMACS 解釋成 Eight Megabytes And Constantly Swapping(吃掉 8 MB 記憶體還一直在換頁；在當年 8 MB 是天文數字)，或是 Escape-Meta-Alt-Control-Shift(笑它的組合鍵要把整排修飾鍵都按過一輪)。<br /></li>
+<li>Emacs 使用者則回敬：vi 只有兩種模式，一種是「一直嗶嗶叫」，另一種是「把你打的字搞得一團亂」。<br /></li>
+<li>Stallman 還扮成「Emacs 教會」的聖人 St. IGNUcius，宣稱 vi vi vi(羅馬數字的 6-6-6)是「野獸的編輯器」，不過他也補了一句：使用 vi 不算罪過，那是一種苦修。<br /></li>
+</ul>
+
+
+<div id="orgee9acda" class="figure">
+<p><img src="images/st-ignucius.jpg" alt="st-ignucius.jpg" width="360" /><br />
+</p>
+<p><span class="figure-number">Figure 2: </span>扮成 St. IGNUcius 的 Richard Stallman，頭上的「光環」是一片舊電腦的磁碟片(攝影 Devashishsethia，公有領域，取自 <a href="https://commons.wikimedia.org/wiki/File:RMS_iGNUcius_techfest_iitb.JPG">Wikimedia Commons</a>)</p>
+</div>
+
+<p>
+這些都是玩笑話。現實是兩邊早就互相學習：Emacs 裡有 Evil 可以完整模擬 Vim 的操作，Vim/Neovim 也越來越像一個可程式化的平台。<br />
+</p>
+</div>
+</div>
+<div id="outline-container-org1a858fe" class="outline-3">
+<h3 id="org1a858fe"><span class="section-number-3">1.3.</span>「神的編輯器」與「編輯器之神」</h3>
+<div class="outline-text-3" id="text-1-3">
+<p>
+中文圈流傳一個說法：<br />
+</p>
+
+<blockquote>
+<p>
+Emacs 是神的編輯器，Vim 是編輯器之神。<br />
+</p>
+</blockquote>
+
+<p>
+兩句話用的字一樣，意思卻不同，剛好說中兩者的性格：<br />
+</p>
+
+<ul class="org-ul">
+<li><b>編輯器之神(Vim)</b>：在「編輯文字」這件事上，它被認為做到了極致，快、準、手不用離開鍵盤。<br /></li>
+<li><b>神的編輯器(Emacs)</b>：它是給「神」用的，意思是只要你夠厲害，它什麼都能變給你；但你得先花時間修煉。<br /></li>
+</ul>
+
+<p>
+這句話沒有分出輸贏，雙方的使用者都很樂意引用，各取所需。<br />
+</p>
+</div>
+</div>
+<div id="outline-container-org21a9b80" class="outline-3">
+<h3 id="org21a9b80"><span class="section-number-3">1.4.</span> 不要問 Emacs 能不能做，要問怎麼用 Emacs 做</h3>
+<div class="outline-text-3" id="text-1-4">
+<p>
+Emacs 社群有一句老話：<br />
+</p>
+
+<blockquote>
+<p>
+Don't ask if Emacs can do it. Ask how to do it with Emacs.<br />
+</p>
+</blockquote>
+
+<p>
+因為答案幾乎永遠是「可以」。除了寫程式，很多人在 Emacs 裡做這些事：<br />
+</p>
+
+<ul class="org-ul">
+<li>寫筆記、排行程、做簡報、寫論文(Org mode)<br /></li>
+<li>操作 Git(Magit)<br /></li>
+<li>開終端機、連到遠端主機改檔案(vterm、TRAMP)<br /></li>
+<li>看 PDF、收發信、上 IRC、用 Telegram、逛 PTT<br /></li>
+<li>無聊的時候 <code>M-x tetris</code> 玩俄羅斯方塊，或 <code>M-x doctor</code> 找內建的心理醫師聊天<br /></li>
+</ul>
+
+
+<div id="org4e4a838" class="figure">
+<p><img src="images/xkcd378.png" alt="xkcd378.png" width="640" /><br />
+</p>
+<p><span class="figure-number">Figure 3: </span>xkcd 第 378 篇〈Real Programmers〉(作者 Randall Munroe，CC BY-NC 2.5，取自 <a href="https://xkcd.com/378/">xkcd.com/378</a>)</p>
+</div>
+
+<p>
+這篇漫畫的結尾是：不管你想做什麼，Emacs 早就有一個指令了。漫畫刊出後，Emacs 還真的加進了 <code>M-x butterfly</code> 這個指令，你可以自己試試看。<br />
+</p>
+
+<p>
+這不是說「所有事都應該在 Emacs 裡做」，而是提醒你：遇到重複又麻煩的工作時，先查查看有沒有人已經寫好套件；沒有的話，你也可以自己寫幾行 Emacs Lisp 解決。<br />
+</p>
+</div>
+</div>
+<div id="outline-container-org31dc6bb" class="outline-3">
+<h3 id="org31dc6bb"><span class="section-number-3">1.5.</span> Emacs 的學習曲線</h3>
+<div class="outline-text-3" id="text-1-5">
+<p>
+網路上有一張很有名的漫畫，比較各種編輯器的學習曲線：記事本(Notepad)一下子就學完、之後是一條平線；Pico 緩緩上升；Visual Studio 爬到山頂後又掉下來；vi 是一面垂直的牆；Emacs 則是一個繞圈圈的螺旋，意思是你會一直學、一直發現新東西，永遠沒有「學完」的一天。<br />
+</p>
+
+
+<div id="org16ef949" class="figure">
+<p><img src="images/editor-learning-curves.jpg" alt="editor-learning-curves.jpg" width="520" /><br />
+</p>
+<p><span class="figure-number">Figure 4: </span>Classical learning curves for some common editors(網路上流傳多年的圖，原作者不詳)</p>
+</div>
+
+<p>
+對初學者來說，前兩個星期確實不好受：<br />
+</p>
+
+<ul class="org-ul">
+<li>快捷鍵跟平常習慣的不一樣(複製貼上不是 <code>Ctrl-c</code> / <code>Ctrl-v</code>)。<br /></li>
+<li>名詞不一樣：檔案內容叫 buffer、視窗叫 frame、分割區叫 window、貼上叫 yank。<br /></li>
+<li>預設的樣子很陽春，要自己設定。<br /></li>
+</ul>
+
+<p>
+給同學的建議：<br />
+</p>
+
+<ol class="org-ol">
+<li>先跑一次內建教學：按 <code>C-h t</code> (先按 Ctrl-h，放開，再按 t)，大約 30 分鐘。<br /></li>
+<li><p>
+一開始只要會這幾個鍵就能工作：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">按鍵</th>
+<th scope="col" class="org-left">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>C-x C-f</code></td>
+<td class="org-left">開檔</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x C-s</code></td>
+<td class="org-left">存檔</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-g</code></td>
+<td class="org-left">取消目前的指令</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-/</code></td>
+<td class="org-left">復原</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>M-x</code></td>
+<td class="org-left">用名稱執行指令</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-h k</code></td>
+<td class="org-left">查某個按鍵做什麼</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x C-c</code></td>
+<td class="org-left">離開 Emacs</td>
+</tr>
+</tbody>
+</table></li>
+<li>不要一開始就從零寫設定檔。先用別人整理好的設定(例如 <a href="https://github.com/doomemacs/doomemacs">Doom Emacs</a>)，能用之後再慢慢改成自己的。<br /></li>
+<li>一次只學一個新功能，用熟了再學下一個。<br /></li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org0792582" class="outline-3">
+<h3 id="org0792582"><span class="section-number-3">1.6.</span> 三個讓人留在 Emacs 的功能</h3>
+<div class="outline-text-3" id="text-1-6">
+<p>
+很多人是為了下面其中一個功能才開始用 Emacs，然後就離不開了。<br />
+</p>
+</div>
+<ol class="org-ol">
+<li><a id="org4351128"></a>Org mode：用純文字管理一切<br />
+<div class="outline-text-4" id="text-1-6-1">
+
+<div id="orgfbc8d14" class="figure">
+<p><img src="images/org-unicorn.png" alt="org-unicorn.png" width="120" /><br />
+</p>
+<p><span class="figure-number">Figure 5: </span>Org mode 的吉祥物是一隻獨角獸(作者 Greg Newman，GPL，取自 <a href="https://commons.wikimedia.org/wiki/File:Org-mode-unicorn.svg">Wikimedia Commons</a>)</p>
+</div>
+
+<p>
+Org mode 由 Carsten Dominik 在 2003 年開始開發，現在已經內建在 Emacs 裡。它是一種純文字格式(副檔名 <code>.org</code>)，加上一整套操作這種格式的功能：<br />
+</p>
+
+<ul class="org-ul">
+<li><b>大綱筆記</b>：用 <code>*</code> 開頭當標題，按 <code>TAB</code> 收合／展開，長文件也很好整理。<br /></li>
+<li><b>待辦與行程</b>：標題前加 <code>TODO</code>，可以排日期、設期限，再用 agenda 彙整成一週行程。<br /></li>
+<li><b>表格</b>：用 <code>|</code> 畫表格，按 <code>TAB</code> 自動對齊，還能像試算表一樣寫公式。<br /></li>
+<li><b>文學式程式設計</b>：在筆記裡嵌入程式碼區塊，按 <code>C-c C-c</code> 直接執行，結果寫回筆記(支援 Python、C、shell 等多種語言)。<br /></li>
+<li><b>匯出</b>：同一份 <code>.org</code> 可以匯出成 HTML、PDF(透過 LaTeX)、簡報、Markdown。<br /></li>
+</ul>
+
+<p>
+你現在看到的這個網頁，就是用 Org mode 寫好後匯出成 HTML 的。<br />
+</p>
+</div>
+</li>
+<li><a id="orgbc6bf76"></a>Magit：最好用的 Git 介面<br />
+<div class="outline-text-4" id="text-1-6-2">
+<p>
+Magit 把 Git 的操作變成一個互動式的畫面：按 <code>C-x g</code> 打開狀態頁，接下來每個動作只要按一兩個鍵。<br />
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">按鍵</th>
+<th scope="col" class="org-left">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>s</code></td>
+<td class="org-left">把游標所在的檔案(或某一段修改)加入暫存區</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>u</code></td>
+<td class="org-left">取消暫存</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>c c</code></td>
+<td class="org-left">commit(寫完訊息按 <code>C-c C-c</code> 送出)</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>P p</code></td>
+<td class="org-left">push</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>F p</code></td>
+<td class="org-left">pull</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>l l</code></td>
+<td class="org-left">看 log</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>?</code></td>
+<td class="org-left">列出所有可用的按鍵</td>
+</tr>
+</tbody>
+</table>
+
+
+<div id="org93a952a" class="figure">
+<p><img src="images/magit-status.png" alt="magit-status.png" width="600" /><br />
+</p>
+<p><span class="figure-number">Figure 6: </span>Magit 的狀態頁：未暫存的修改、已暫存的修改、最近的 commit 一目了然(取自 <a href="https://magit.vc/screenshots/">magit.vc</a>)</p>
+</div>
+
+<p>
+它最厲害的地方是可以只挑檔案裡的「某幾行」修改來 commit，而且每一步都看得到實際執行的 Git 指令，所以用 Magit 也是學 Git 的好方法。很多人說自己是「為了 Magit 才裝 Emacs」。<br />
+</p>
+</div>
+</li>
+<li><a id="orge73ff50"></a>TRAMP：把遠端的檔案當成本機的來改<br />
+<div class="outline-text-4" id="text-1-6-3">
+<p>
+TRAMP(Transparent Remote Access, Multiple Protocols)內建在 Emacs 裡。開檔的時候把路徑寫成下面的格式，就能直接編輯另一台電腦上的檔案：<br />
+</p>
+
+<pre class="example" id="org5d28e78">
+C-x C-f /ssh:帳號@主機:/路徑/檔名
+</pre>
+
+<ul class="org-ul">
+<li>編輯、存檔的操作跟本機檔案完全一樣，你的設定、快捷鍵、套件都還在，遠端主機不需要安裝任何東西。<br /></li>
+<li>在遠端檔案的 buffer 裡開 dired、shell、Magit，也都會自動在遠端執行。<br /></li>
+<li>需要管理員權限時可以用 <code>/sudo::/etc/hosts</code> 這種寫法。<br /></li>
+</ul>
+
+<p>
+對要連到學校主機或樹莓派寫程式的同學特別好用。<br />
+</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org97b1e52" class="outline-2">
+<h2 id="org97b1e52"><span class="section-number-2">2.</span> 我最常用的套件</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+Emacs 本身只是個起點，真正好用的是「套件」(package)：別人寫好、裝上去就多一項功能的程式。這一章介紹我每天在用的套件，每個都說明它做什麼、我怎麼用、怎麼安裝。<br />
+</p>
+</div>
+<div id="outline-container-orgc51c9e0" class="outline-3">
+<h3 id="orgc51c9e0"><span class="section-number-3">2.1.</span> 先看懂兩種安裝方式</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+每個套件我都列出兩種裝法，請依你用的 Emacs 選一種。<br />
+</p>
+</div>
+<ol class="org-ol">
+<li><a id="org897efc5"></a>方式一：Doom Emacs<br />
+<div class="outline-text-4" id="text-2-1-1">
+<p>
+<a href="https://github.com/doomemacs/doomemacs">Doom Emacs</a> 是一套整理好的 Emacs 設定，我用的就是它。設定檔放在 <code>~/.doom.d/</code> (或 <code>~/.config/doom/</code>)，有三個檔案：<br />
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">檔案</th>
+<th scope="col" class="org-left">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>init.el</code></td>
+<td class="org-left">開關 Doom 的「模組」(一個模組＝一組套件加上設定好的預設值)</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>packages.el</code></td>
+<td class="org-left">宣告模組以外、你自己想加的套件</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>config.el</code></td>
+<td class="org-left">你自己的設定</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+改完 <code>init.el</code> 或 <code>packages.el</code> 之後，一定要在終端機執行下面的指令，再重開 Emacs：<br />
+</p>
+
+<div class="org-src-container">
+<pre class="src src-shell"><code>doom sync
+</code></pre>
+</div>
+</div>
+</li>
+<li><a id="org1c48f65"></a>方式二：一般的 Emacs<br />
+<div class="outline-text-4" id="text-2-1-2">
+<p>
+Emacs 29 之後內建 <code>use-package=，只要在設定檔 =~/.emacs.d/init.el</code> 最前面加上這幾行，之後每個套件就能用一小段 <code>use-package</code> 安裝並設定：<br />
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">require</span> '<span class="org-constant">package</span>)
+(add-to-list 'package-archives '(<span class="org-string">"melpa"</span> . <span class="org-string">"https://melpa.org/packages/"</span>) t)
+(package-initialize)
+(<span class="org-keyword">setq</span> use-package-always-ensure t)   <span class="org-comment-delimiter">; </span><span class="org-comment">&#27794;&#35037;&#36942;&#30340;&#22871;&#20214;&#33258;&#21205;&#19979;&#36617;</span>
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li><a href="https://melpa.org">MELPA</a> 是最大的 Emacs 套件庫；上面最後一行讓 <code>use-package</code> 遇到沒裝過的套件時自動下載。<br /></li>
+<li>寫好之後重開 Emacs，或把游標移到那段程式最後面按 <code>C-x C-e</code> 立刻執行。<br /></li>
+<li>少數套件只放在 GitHub，Emacs 30 可以用 <code>:vc</code> 直接從 GitHub 安裝，下面遇到時會寫出來。<br /></li>
+</ul>
+</div>
+</li>
+<li><a id="org0388935"></a>這一章的按鍵寫法<br />
+<div class="outline-text-4" id="text-2-1-3">
+<p>
+<code>C-</code> 是 Ctrl、 <code>M-</code> 是 Alt(Mac 上是 Option)。 <code>C-c o t</code> 的意思是：先按 Ctrl-c，放開，再按 o，再按 t。<br />
+</p>
+
+<p>
+標示「Doom」的按鍵是 Doom 幫你設好的；一般的 Emacs 沒有這些鍵，請用 <code>M-x</code> 加上指令名稱執行，或自己綁鍵。另外我沒有開 Doom 的 Evil(模擬 Vim)模組，所以下面都是 Emacs 原生風格的按鍵。<br />
+</p>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org9ba01d6" class="outline-3">
+<h3 id="org9ba01d6"><span class="section-number-3">2.2.</span> 筆記與寫作</h3>
+<div class="outline-text-3" id="text-2-2">
+</div>
+<ol class="org-ol">
+<li><a id="orgcc39a7b"></a>Org mode<br />
+<div class="outline-text-4" id="text-2-2-1">
+<ul class="org-ul">
+<li><b>用途</b>：筆記、待辦、表格、在筆記裡執行程式碼、匯出成網頁／PDF／簡報。前面的簡介已經介紹過，它是我在 Emacs 裡花最多時間的地方。<br /></li>
+<li><p>
+<b>我怎麼用</b>：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">按鍵</th>
+<th scope="col" class="org-left">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>TAB</code></td>
+<td class="org-left">收合／展開標題；在表格裡跳到下一格並對齊</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>M-RET</code></td>
+<td class="org-left">新增同一層的標題或清單項目</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>S-←</code> / <code>S-→</code></td>
+<td class="org-left">切換 TODO／DONE</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c C-c</code></td>
+<td class="org-left">執行程式碼區塊；在 <code>#+TBLFM:</code> 那一行則是重算表格</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c '</code></td>
+<td class="org-left">把程式碼區塊開成獨立視窗編輯</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c C-e h o</code></td>
+<td class="org-left">匯出成 HTML 並用瀏覽器打開</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c C-e l o</code></td>
+<td class="org-left">匯出成 PDF 並打開</td>
+</tr>
+</tbody>
+</table></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>init.el</code> 的 <code>:lang</code> 底下啟用 <code>org</code>。我的寫法是 <code>(org +present +pandoc)</code>，多了簡報與 pandoc 匯出(可轉成 Word、PowerPoint)。<br /></li>
+<li>一般 Emacs：已經內建，不用安裝。<br /></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://orgmode.org">orgmode.org</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="orgb3d5ae2"></a>org-download：把圖片拖進筆記<br />
+<div class="outline-text-4" id="text-2-2-2">
+<ul class="org-ul">
+<li><b>用途</b>：把圖片檔或網頁上的圖直接拖進 org 檔，它會自動把圖存到指定資料夾，並插入圖片連結。<br /></li>
+<li><b>我怎麼用</b>：把圖片從 Finder 或瀏覽器拖進 Emacs 視窗；螢幕截圖則是複製到剪貼簿後用 <code>M-x org-download-clipboard</code> 貼上。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>packages.el</code> 加 <code>(package! org-download)=，再把下面的設定放進 =config.el</code> (把 <code>use-package</code> 改成 <code>use-package!</code>)。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> org-download
+  <span class="org-builtin">:hook</span> (org-mode . org-download-enable)
+  <span class="org-builtin">:config</span>
+  (<span class="org-keyword">setq</span> org-download-method 'directory
+        org-download-image-dir <span class="org-string">"./images"</span>   <span class="org-comment-delimiter">; </span><span class="org-comment">&#22294;&#29255;&#23384;&#21040;&#21516;&#19968;&#23652;&#30340; images/
+</span>        org-download-heading-lvl nil))      <span class="org-comment-delimiter">; </span><span class="org-comment">&#19981;&#35201;&#20381;&#27161;&#38988;&#20877;&#20998;&#23376;&#36039;&#26009;&#22846;</span>
+</code></pre>
+</div></li>
+<li>macOS 要從剪貼簿貼圖，需先安裝 <code>pngpaste</code>： <code>brew install pngpaste</code>。<br /></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/abo-abo/org-download">abo-abo/org-download</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="orga0f49ba"></a>org-roam 與 org-roam-ui：卡片盒筆記<br />
+<div class="outline-text-4" id="text-2-2-3">
+<ul class="org-ul">
+<li><b>用途</b>：org-roam 讓每一則筆記都能互相連結，並記錄「誰連到我」(反向連結)，適合累積長期的知識筆記。org-roam-ui 則把所有筆記的連結關係在瀏覽器裡畫成一張可以互動的網狀圖。<br /></li>
+<li><p>
+<b>我怎麼用</b>：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">按鍵</th>
+<th scope="col" class="org-left">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>C-c n f</code></td>
+<td class="org-left">找一則筆記(找不到就新增)</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c n i</code></td>
+<td class="org-left">在目前位置插入另一則筆記的連結</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c n l</code></td>
+<td class="org-left">開關側邊的反向連結視窗</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c n j</code></td>
+<td class="org-left">寫今天的日記</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>M-x org-roam-ui-mode</code></td>
+<td class="org-left">在瀏覽器打開筆記關聯圖</td>
+</tr>
+</tbody>
+</table>
+
+
+<div id="orgedf4d41" class="figure">
+<p><img src="images/org-roam-ui.png" alt="org-roam-ui.png" width="520" /><br />
+</p>
+<p><span class="figure-number">Figure 7: </span>org-roam-ui 畫出的筆記關聯圖，每個點是一則筆記，線是筆記之間的連結(取自 <a href="https://github.com/org-roam/org-roam-ui">org-roam-ui 的 README</a>)</p>
+</div></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>packages.el</code> 加 <code>(package! org-roam)</code> 與 <code>(package! org-roam-ui)</code>，再放設定。(Doom 的 <code>org</code> 模組也有 <code>+roam2</code> 旗標可以直接開。)<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> org-roam
+  <span class="org-builtin">:bind</span> ((<span class="org-string">"C-c n f"</span> . org-roam-node-find)
+         (<span class="org-string">"C-c n i"</span> . org-roam-node-insert)
+         (<span class="org-string">"C-c n l"</span> . org-roam-buffer-toggle)
+         (<span class="org-string">"C-c n j"</span> . org-roam-dailies-capture-today))
+  <span class="org-builtin">:config</span>
+  (<span class="org-keyword">setq</span> org-roam-directory (expand-file-name <span class="org-string">"~/notes/roam/"</span>))  <span class="org-comment-delimiter">; </span><span class="org-comment">&#31558;&#35352;&#25918;&#21738;&#35041;
+</span>  (org-roam-db-autosync-mode))
+
+(<span class="org-keyword">use-package</span> org-roam-ui
+  <span class="org-builtin">:after</span> org-roam
+  <span class="org-builtin">:config</span>
+  (<span class="org-keyword">setq</span> org-roam-ui-follow t
+        org-roam-ui-update-on-save t))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://www.orgroam.com">orgroam.com</a>、<a href="https://github.com/org-roam/org-roam-ui">org-roam/org-roam-ui</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="org3f4def1"></a>valign：讓中英文混排的表格對齊<br />
+<div class="outline-text-4" id="text-2-2-4">
+<ul class="org-ul">
+<li><p>
+<b>用途</b>：org 的表格是靠「字元數」對齊的，可是中文字和英文字寬度不一樣，混在一起時表格線常常歪掉。valign 改用實際的像素寬度來對齊，表格就整齊了。<br />
+</p>
+
+<div id="orga7e2e12" class="figure">
+<p><img src="images/valign.png" alt="valign.png" width="600" /><br />
+</p>
+<p><span class="figure-number">Figure 8: </span>開啟 valign 之後，中、日、英文混排甚至放了圖片的表格都能對齊(取自 <a href="https://github.com/casouri/valign">valign 的 README</a>)</p>
+</div></li>
+<li><b>我怎麼用</b>：需要時才 <code>M-x valign-mode</code> 打開。我沒有設成自動啟用，因為檔案很大時它會讓編輯變慢。只能在圖形介面的 Emacs 使用，終端機裡無效。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>packages.el</code> 加 <code>(package! valign)</code>。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> valign
+  <span class="org-builtin">:commands</span> (valign-mode))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/casouri/valign">casouri/valign</a><br /></li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org81b037e" class="outline-3">
+<h3 id="org81b037e"><span class="section-number-3">2.3.</span> 找東西與打字補全</h3>
+<div class="outline-text-3" id="text-2-3">
+</div>
+<ol class="org-ol">
+<li><a id="orgd645ed7"></a>vertico 與 orderless：好用的選單與搜尋<br />
+<div class="outline-text-4" id="text-2-3-1">
+<ul class="org-ul">
+<li><b>用途</b>：在 Emacs 裡開檔、切換 buffer、執行指令時，下方都會出現一個輸入列(minibuffer)。vertico 把候選項目列成直式清單，邊打邊篩選；orderless 讓你用空白分開好幾個關鍵字、而且不用照順序，例如打 <code>org exp</code> 就能找到 <code>org-export-dispatch</code>。<br /></li>
+<li><p>
+<b>我怎麼用</b>：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">按鍵</th>
+<th scope="col" class="org-left">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>M-x</code></td>
+<td class="org-left">執行指令</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x b</code></td>
+<td class="org-left">切換 buffer</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x C-f</code></td>
+<td class="org-left">開檔( <code>TAB</code> 補完、 <code>DEL</code> 退回上一層資料夾)</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-n</code> / <code>C-p</code></td>
+<td class="org-left">在清單裡上下移動</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c s d</code></td>
+<td class="org-left">(Doom) 在目前資料夾全文搜尋</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c s p</code></td>
+<td class="org-left">(Doom) 在整個專案全文搜尋</td>
+</tr>
+</tbody>
+</table></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>init.el</code> 的 <code>:completion</code> 底下啟用 <code>vertico</code> (預設就是開的)。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> vertico
+  <span class="org-builtin">:init</span> (vertico-mode))
+
+(<span class="org-keyword">use-package</span> orderless
+  <span class="org-builtin">:custom</span> (completion-styles '(orderless basic)))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/minad/vertico">minad/vertico</a>、<a href="https://github.com/oantolin/orderless">oantolin/orderless</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="org06c43c7"></a>corfu：打字時跳出的補全選單<br />
+<div class="outline-text-4" id="text-2-3-2">
+<ul class="org-ul">
+<li><b>用途</b>：寫程式時，在游標旁邊跳出候選清單(函式名稱、變數名稱等)，跟 VS Code 的自動完成類似。<br /></li>
+<li><b>我怎麼用</b>：照常打字，選單出現後用 <code>C-n</code> / <code>C-p</code> 選、 <code>RET</code> 或 <code>TAB</code> 確認、 <code>C-g</code> 關掉。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>init.el</code> 的 <code>:completion</code> 底下啟用 <code>(corfu +orderless)</code>。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> corfu
+  <span class="org-builtin">:custom</span> (corfu-auto t)        <span class="org-comment-delimiter">; </span><span class="org-comment">&#25171;&#23383;&#26178;&#33258;&#21205;&#36339;&#20986;&#65292;&#19981;&#29992;&#21478;&#22806;&#25353;&#37749;
+</span>  <span class="org-builtin">:init</span> (global-corfu-mode))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/minad/corfu">minad/corfu</a><br /></li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org117685e" class="outline-3">
+<h3 id="org117685e"><span class="section-number-3">2.4.</span> 編輯</h3>
+<div class="outline-text-3" id="text-2-4">
+</div>
+<ol class="org-ol">
+<li><a id="org2706211"></a>multiple-cursors：多個游標同時編輯<br />
+<div class="outline-text-4" id="text-2-4-1">
+<ul class="org-ul">
+<li><b>用途</b>：一次產生好幾個游標，打一次字，所有位置一起改。要把同一個變數名稱改掉、或在好幾行前面加同樣的字時非常快。<br /></li>
+<li><p>
+<b>我怎麼用</b>：先選取一個字，按 <code>C-&gt;</code> 就會把下一個相同的字也選起來，連按幾次後直接打字，全部一起改；按 <code>C-g</code> 結束。<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">按鍵</th>
+<th scope="col" class="org-left">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>C-&gt;</code></td>
+<td class="org-left">往下再選一個相同的字</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-&lt;</code></td>
+<td class="org-left">往上再選一個相同的字</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-S-c C-S-c</code></td>
+<td class="org-left">選取的每一行各放一個游標</td>
+</tr>
+</tbody>
+</table></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>init.el</code> 的 <code>:editor</code> 底下啟用 <code>multiple-cursors</code>，按鍵要自己綁(如下，放在 <code>config.el</code> )。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> multiple-cursors
+  <span class="org-builtin">:bind</span> ((<span class="org-string">"C-&gt;"</span>         . mc/mark-next-like-this)
+         (<span class="org-string">"C-&lt;"</span>         . mc/mark-previous-like-this)
+         (<span class="org-string">"C-S-c C-S-c"</span> . mc/edit-lines)))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/magnars/multiple-cursors.el">magnars/multiple-cursors.el</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="orged6ee0f"></a>undo-fu：不會把人搞糊塗的復原<br />
+<div class="outline-text-4" id="text-2-4-2">
+<ul class="org-ul">
+<li><b>用途</b>：Emacs 原本的復原機制很強大但很難懂(「復原」本身也可以被復原)。undo-fu 把它變成大家習慣的「復原／重做」兩個動作；搭配 undo-fu-session 還能在關掉檔案後保留復原紀錄。<br /></li>
+<li><b>我怎麼用</b>： <code>C-/</code> 復原、 <code>M-_</code> 重做。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>init.el</code> 的 <code>:emacs</code> 底下啟用 <code>undo</code> (預設就是開的)。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> undo-fu
+  <span class="org-builtin">:bind</span> ((<span class="org-string">"C-/"</span> . undo-fu-only-undo)
+         (<span class="org-string">"M-_"</span> . undo-fu-only-redo)))
+
+(<span class="org-keyword">use-package</span> undo-fu-session
+  <span class="org-builtin">:config</span> (undo-fu-session-global-mode))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://codeberg.org/ideasman42/emacs-undo-fu">ideasman42/emacs-undo-fu</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="org5eb1593"></a>yasnippet：打幾個字就展開一整段<br />
+<div class="outline-text-4" id="text-2-4-3">
+<ul class="org-ul">
+<li><b>用途</b>：程式片段(snippet)。先定義好縮寫，之後打縮寫再按 <code>TAB</code>，就展開成一整段固定的內容，游標還會依序跳到要填的位置。<br /></li>
+<li><b>我怎麼用</b>：例如我在 org 裡定義了插入圖片用的片段，打 <code>insimg</code> 再按 <code>TAB</code> 就展開成完整的圖片語法。用 <code>M-x yas-new-snippet</code> 可以新增自己的片段。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>init.el</code> 的 <code>:editor</code> 底下啟用 <code>snippets</code>；自己的片段放在 <code>~/.doom.d/snippets/</code>。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> yasnippet
+  <span class="org-builtin">:config</span> (yas-global-mode 1))
+
+(<span class="org-keyword">use-package</span> yasnippet-snippets)   <span class="org-comment-delimiter">; </span><span class="org-comment">&#21029;&#20154;&#25972;&#29702;&#22909;&#30340;&#21508;&#35486;&#35328;&#24120;&#29992;&#29255;&#27573;</span>
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/joaotavora/yasnippet">joaotavora/yasnippet</a><br /></li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org077e8b4" class="outline-3">
+<h3 id="org077e8b4"><span class="section-number-3">2.5.</span> 檔案、Git、終端機與遠端</h3>
+<div class="outline-text-3" id="text-2-5">
+</div>
+<ol class="org-ol">
+<li><a id="orgec10ccd"></a>dired：檔案管理員<br />
+<div class="outline-text-4" id="text-2-5-1">
+<ul class="org-ul">
+<li><b>用途</b>：Emacs 內建的檔案管理員，把資料夾內容列成一個可以操作的清單。<br /></li>
+<li><p>
+<b>我怎麼用</b>：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">按鍵</th>
+<th scope="col" class="org-left">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>C-x C-j</code></td>
+<td class="org-left">打開目前檔案所在的資料夾</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>RET</code></td>
+<td class="org-left">開檔或進入資料夾</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>^</code></td>
+<td class="org-left">回上一層</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>m</code> / <code>u</code></td>
+<td class="org-left">標記／取消標記</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C</code> / <code>R</code></td>
+<td class="org-left">複製／搬移或改名</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>d</code> 再 <code>x</code></td>
+<td class="org-left">標記刪除，再執行刪除</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>+</code></td>
+<td class="org-left">新增資料夾</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-x C-q</code></td>
+<td class="org-left">把清單變成可編輯的文字，直接改檔名，改完按 <code>C-c C-c</code> 一次套用</td>
+</tr>
+</tbody>
+</table>
+<p>
+最後一個功能最神奇：可以搭配多游標或搜尋取代，一次改幾十個檔名。<br />
+</p></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>init.el</code> 的 <code>:emacs</code> 底下啟用 <code>dired</code> (預設就是開的，會加上顏色與圖示)。<br /></li>
+<li>一般 Emacs：已經內建，不用安裝。<br /></li>
+</ul></li>
+</ul>
+</div>
+</li>
+<li><a id="org847836f"></a>Magit：Git 介面<br />
+<div class="outline-text-4" id="text-2-5-2">
+<ul class="org-ul">
+<li><b>用途</b>：前面的簡介已經介紹過，用按鍵操作 Git。<br /></li>
+<li><b>我怎麼用</b>： <code>C-x g</code> 或 <code>C-c v g</code> (Doom) 打開狀態頁，接著 <code>s</code> 暫存、 <code>c c</code> commit、 <code>P p</code> push；忘記按鍵就按 <code>?</code>。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>init.el</code> 的 <code>:tools</code> 底下啟用 <code>magit</code>。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> magit
+  <span class="org-builtin">:bind</span> (<span class="org-string">"C-x g"</span> . magit-status))
+</code></pre>
+</div></li>
+<li>電腦要先裝好 Git。<br /></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://magit.vc">magit.vc</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="orgd6c945e"></a>vterm：Emacs 裡的終端機<br />
+<div class="outline-text-4" id="text-2-5-3">
+<ul class="org-ul">
+<li><b>用途</b>：在 Emacs 視窗裡開一個完整的終端機，速度快，一般終端機能跑的程式幾乎都能跑。寫程式時不用切換視窗就能下指令。<br /></li>
+<li><b>我怎麼用</b>： <code>C-c o t</code> (Doom) 在下方開關終端機； <code>C-x o</code> 在程式碼和終端機之間切換。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>先安裝編譯需要的工具(macOS)： <code>brew install cmake libtool</code>。第一次啟動時它會問要不要編譯，回答 yes。<br /></li>
+<li>Doom：在 <code>init.el</code> 的 <code>:term</code> 底下啟用 <code>vterm</code>。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> vterm
+  <span class="org-builtin">:commands</span> (vterm))
+</code></pre>
+</div></li>
+<li>Windows 不支援 vterm，可以改用內建的 <code>M-x eshell</code> 或 <code>M-x shell</code>。<br /></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/akermu/emacs-libvterm">akermu/emacs-libvterm</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="org5dda93b"></a>TRAMP：編輯遠端主機上的檔案<br />
+<div class="outline-text-4" id="text-2-5-4">
+<ul class="org-ul">
+<li><b>用途</b>：前面的簡介已經介紹過，把遠端檔案當成本機檔案來編輯。<br /></li>
+<li><b>我怎麼用</b>： <code>C-x C-f</code> 之後輸入 <code>/ssh:</code> 再按 <code>TAB</code>，就會列出 <code>~/.ssh/config</code> 裡設定好的主機讓你選，接著一層一層瀏覽遠端的資料夾。常連的主機建議先寫進 <code>~/.ssh/config</code>，並設定好 SSH 金鑰，就不用每次打密碼。<br /></li>
+<li><p>
+<b>安裝</b>：已經內建，Doom 和一般 Emacs 都不用安裝。想把預設連線方式設成 ssh 可以加一行：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">setq</span> tramp-default-method <span class="org-string">"ssh"</span>)
+</code></pre>
+</div></li>
+<li><b>連結</b>：<a href="https://www.gnu.org/software/tramp/">TRAMP 官方手冊</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="orga2c32ed"></a>pdf-tools：在 Emacs 裡看 PDF<br />
+<div class="outline-text-4" id="text-2-5-5">
+<ul class="org-ul">
+<li><b>用途</b>：取代 Emacs 內建、畫質不好的 PDF 檢視功能。可以搜尋、畫重點、加註解；用 org 或 LaTeX 匯出 PDF 後直接在旁邊的視窗預覽。<br /></li>
+<li><b>我怎麼用</b>：用 <code>C-x C-f</code> 打開 PDF 檔就會自動啟用。 <code>n</code> / <code>p</code> 換頁、 <code>+</code> / <code>-</code> 縮放、 <code>C-s</code> 搜尋。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>先安裝編譯需要的函式庫(macOS)： <code>brew install poppler automake</code>。<br /></li>
+<li>Doom：在 <code>init.el</code> 的 <code>:tools</code> 底下啟用 <code>pdf</code>。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> pdf-tools
+  <span class="org-builtin">:config</span> (pdf-tools-install))   <span class="org-comment-delimiter">; </span><span class="org-comment">&#31532;&#19968;&#27425;&#26371;&#32232;&#35695;&#65292;&#38656;&#35201;&#31561;&#19968;&#19979;</span>
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/vedang/pdf-tools">vedang/pdf-tools</a><br /></li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org314f9fd" class="outline-3">
+<h3 id="org314f9fd"><span class="section-number-3">2.6.</span> 寫 Python</h3>
+<div class="outline-text-3" id="text-2-6">
+</div>
+<ol class="org-ol">
+<li><a id="orga56f088"></a>eglot + pyright + ruff：把 Emacs 變成 Python IDE<br />
+<div class="outline-text-4" id="text-2-6-1">
+<ul class="org-ul">
+<li><b>用途</b>：這是三樣東西的組合。<br />
+<ul class="org-ul">
+<li><b>eglot</b>：Emacs 內建的 LSP 用戶端，負責跟「語言伺服器」溝通，提供跳到定義、即時錯誤提示、改名等功能。<br /></li>
+<li><b>pyright</b>：Python 的語言伺服器，真正分析你程式碼的是它。<br /></li>
+<li><b>ruff</b>：Python 的排版與檢查工具，透過 apheleia 這個套件在 Emacs 裡呼叫。<br /></li>
+</ul></li>
+<li><p>
+<b>我怎麼用</b>：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">按鍵</th>
+<th scope="col" class="org-left">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>M-.</code> / <code>M-,</code></td>
+<td class="org-left">跳到定義／跳回原處</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>M-?</code></td>
+<td class="org-left">列出所有用到這個函式或變數的地方</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c c r</code></td>
+<td class="org-left">(Doom) 改名，所有用到的地方一起改</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c c a</code></td>
+<td class="org-left">(Doom) 套用自動修正建議</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c c f</code></td>
+<td class="org-left">(Doom) 排版目前的檔案</td>
+</tr>
+</tbody>
+</table>
+<p>
+我另外寫了一小段函式，按 <code>F5</code> 就存檔並在下方的 vterm 執行目前的 Python 檔。<br />
+</p></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>先在終端機安裝外部工具： <code>pip install pyright ruff</code>。<br /></li>
+<li><p>
+Doom：在 <code>init.el</code> 啟用三個模組： <code>:tools</code> 底下的 <code>(lsp +eglot)</code>、 <code>:lang</code> 底下的 <code>(python +lsp +pyright)</code>、 <code>:editor</code> 底下的 <code>format</code>。再把排版工具指定成 ruff：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(after! apheleia
+  (<span class="org-keyword">dolist</span> (mode '(python-mode python-ts-mode))
+    (<span class="org-keyword">setf</span> (alist-get mode apheleia-mode-alist) '(ruff-isort ruff))))
+</code></pre>
+</div></li>
+<li><p>
+一般 Emacs：eglot 已經內建(Emacs 29 起)，只要設定開 Python 檔時自動啟動，再裝 apheleia：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(add-hook 'python-mode-hook #'eglot-ensure)
+
+(<span class="org-keyword">use-package</span> apheleia
+  <span class="org-builtin">:bind</span> (<span class="org-string">"C-c f"</span> . apheleia-format-buffer)
+  <span class="org-builtin">:config</span>
+  (<span class="org-keyword">setf</span> (alist-get 'python-mode apheleia-mode-alist) '(ruff-isort ruff)))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/joaotavora/eglot">eglot</a>、<a href="https://github.com/microsoft/pyright">pyright</a>、<a href="https://docs.astral.sh/ruff/">ruff</a>、<a href="https://github.com/radian-software/apheleia">apheleia</a><br /></li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org81df368" class="outline-3">
+<h3 id="org81df368"><span class="section-number-3">2.7.</span> AI 輔助</h3>
+<div class="outline-text-3" id="text-2-7">
+<p>
+這三個套件都需要另外申請帳號或 API 金鑰。金鑰 <b>不要</b> 直接寫在設定檔裡(設定檔常常會被放上 GitHub)，請放在 <code>~/.authinfo.gpg</code> 這類加密檔案，或設成環境變數。<br />
+</p>
+</div>
+<ol class="org-ol">
+<li><a id="orge9be768"></a>copilot：AI 程式碼補全<br />
+<div class="outline-text-4" id="text-2-7-1">
+<ul class="org-ul">
+<li><b>用途</b>：GitHub Copilot。寫程式時用灰色字預先顯示它猜你接下來要打的內容，覺得對就按鍵接受。<br /></li>
+<li><p>
+<b>我怎麼用</b>：<br />
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">按鍵</th>
+<th scope="col" class="org-left">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>TAB</code></td>
+<td class="org-left">接受整段建議</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-TAB</code></td>
+<td class="org-left">只接受下一個字</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-n</code> / <code>C-p</code></td>
+<td class="org-left">看下一個／上一個建議</td>
+</tr>
+</tbody>
+</table></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>需要 GitHub Copilot 的使用資格(通過 GitHub Education 驗證的學生可以免費使用)，電腦要先裝 Node.js。<br /></li>
+<li><p>
+Doom：在 <code>packages.el</code> 加：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(package! copilot
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"copilot-emacs/copilot.el"</span> <span class="org-builtin">:files</span> (<span class="org-string">"*.el"</span> <span class="org-string">"dist"</span>)))
+</code></pre>
+</div></li>
+<li><p>
+一般 Emacs(Emacs 30)：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> copilot
+  <span class="org-builtin">:vc</span> (<span class="org-builtin">:url</span> <span class="org-string">"https://github.com/copilot-emacs/copilot.el"</span> <span class="org-builtin">:rev</span> <span class="org-builtin">:newest</span> <span class="org-builtin">:branch</span> <span class="org-string">"main"</span>)
+  <span class="org-builtin">:hook</span> (prog-mode . copilot-mode)
+  <span class="org-builtin">:bind</span> (<span class="org-builtin">:map</span> copilot-completion-map
+              (<span class="org-string">"&lt;tab&gt;"</span>   . copilot-accept-completion)
+              (<span class="org-string">"TAB"</span>     . copilot-accept-completion)
+              (<span class="org-string">"C-&lt;tab&gt;"</span> . copilot-accept-completion-by-word)
+              (<span class="org-string">"C-n"</span>     . copilot-next-completion)
+              (<span class="org-string">"C-p"</span>     . copilot-previous-completion)))
+</code></pre>
+</div></li>
+<li>裝好後執行一次 <code>M-x copilot-install-server</code>，再 <code>M-x copilot-login</code> 登入 GitHub。<br /></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/copilot-emacs/copilot.el">copilot-emacs/copilot.el</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="orgcff978c"></a>claude-code：在 Emacs 裡用 Claude Code<br />
+<div class="outline-text-4" id="text-2-7-2">
+<ul class="org-ul">
+<li><b>用途</b>：Claude Code 是 Anthropic 的命令列 AI 程式助理，可以讀你的專案、改檔案、執行指令。這個套件把它放進 Emacs 的視窗裡，還能把目前選取的程式碼或錯誤訊息直接送給它。<br /></li>
+<li><b>我怎麼用</b>：在專案裡執行 <code>M-x claude-code</code> 開啟對話視窗。其他指令都以 <code>claude-code-</code> 開頭，用 <code>M-x</code> 輸入 <code>claude-code</code> 就能看到全部。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>電腦要先裝好 Claude Code 命令列工具並登入。它在 Emacs 裡需要一個終端機套件，預設用 <a href="https://codeberg.org/akib/emacs-eat">eat</a>，所以要一起裝。<br /></li>
+<li><p>
+Doom：在 <code>packages.el</code> 加：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(package! eat)
+(package! claude-code
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"stevemolitor/claude-code.el"</span> <span class="org-builtin">:files</span> (<span class="org-string">"*.el"</span>)))
+</code></pre>
+</div>
+<p>
+再到 <code>config.el</code> 加：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(use-package! claude-code
+  <span class="org-builtin">:hook</span> (doom-first-buffer . claude-code-mode))
+</code></pre>
+</div></li>
+<li><p>
+一般 Emacs(Emacs 30)：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> eat)
+
+(<span class="org-keyword">use-package</span> claude-code
+  <span class="org-builtin">:vc</span> (<span class="org-builtin">:url</span> <span class="org-string">"https://github.com/stevemolitor/claude-code.el"</span> <span class="org-builtin">:rev</span> <span class="org-builtin">:newest</span>)
+  <span class="org-builtin">:config</span> (claude-code-mode))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/stevemolitor/claude-code.el">stevemolitor/claude-code.el</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="org75e7973"></a>aidermacs：在 Emacs 裡用 Aider<br />
+<div class="outline-text-4" id="text-2-7-3">
+<ul class="org-ul">
+<li><b>用途</b>：<a href="https://aider.chat">Aider</a> 是另一套命令列 AI 程式助理，特色是可以自己選要用哪一家的模型，而且每次修改都會自動做成一個 Git commit，不滿意隨時可以退回。aidermacs 是它的 Emacs 介面。<br /></li>
+<li><b>我怎麼用</b>： <code>C-c a</code> 叫出選單，選單上會列出所有功能和對應的按鍵。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>電腦要先裝好 aider 命令列工具，並準備好模型的 API 金鑰。<br /></li>
+<li><p>
+Doom：在 <code>packages.el</code> 加：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(package! aidermacs
+  <span class="org-builtin">:recipe</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"MatthewZMD/aidermacs"</span>))
+</code></pre>
+</div></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> aidermacs
+  <span class="org-builtin">:bind</span> ((<span class="org-string">"C-c a"</span> . aidermacs-transient-menu))
+  <span class="org-builtin">:custom</span>
+  (aidermacs-default-chat-mode 'architect)
+  (aidermacs-default-model <span class="org-string">"sonnet"</span>))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/MatthewZMD/aidermacs">MatthewZMD/aidermacs</a><br /></li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org9d1a8be" class="outline-3">
+<h3 id="org9d1a8be"><span class="section-number-3">2.8.</span> 其他</h3>
+<div class="outline-text-3" id="text-2-8">
+</div>
+<ol class="org-ol">
+<li><a id="org3af6090"></a>telega：在 Emacs 裡用 Telegram<br />
+<div class="outline-text-4" id="text-2-8-1">
+<ul class="org-ul">
+<li><b>用途</b>：功能完整的 Telegram 用戶端。「不要問 Emacs 能不能做」的最佳示範之一。<br /></li>
+<li><b>我怎麼用</b>： <code>M-x telega</code> 開啟，第一次會要求輸入手機號碼和驗證碼登入。<br /></li>
+<li><b>安裝</b>：這是這份清單裡最難裝的一個，因為它需要 Telegram 官方的 TDLib 函式庫，而且版本要對得上。<br />
+<ul class="org-ul">
+<li>macOS： <code>brew install tdlib</code>；第一次啟動時它會問要不要編譯 <code>telega-server</code>，回答 yes。編譯失敗的話，官方手冊有改用 Docker 的做法。<br /></li>
+<li>Doom：在 <code>packages.el</code> 加 <code>(package! telega)</code>。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> telega
+  <span class="org-builtin">:commands</span> (telega))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/zevlg/telega.el">zevlg/telega.el</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="orgbf98754"></a>keyfreq：統計你最常用的指令<br />
+<div class="outline-text-4" id="text-2-8-2">
+<ul class="org-ul">
+<li><b>用途</b>：在背景記錄你執行過的每一個指令和次數。用一陣子之後看統計，就知道自己時間花在哪裡、哪些常用指令該綁一個更順手的鍵。這一章的套件清單，就是參考它的統計整理出來的。<br /></li>
+<li><b>我怎麼用</b>： <code>M-x keyfreq-show</code> 看統計表。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>packages.el</code> 加 <code>(package! keyfreq)</code>，再放設定。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> keyfreq
+  <span class="org-builtin">:config</span>
+  (keyfreq-mode 1)
+  (keyfreq-autosave-mode 1))   <span class="org-comment-delimiter">; </span><span class="org-comment">&#23450;&#26178;&#25226;&#32113;&#35336;&#23384;&#27284;</span>
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/dacap/keyfreq">dacap/keyfreq</a><br /></li>
+</ul>
+</div>
+</li>
+<li><a id="org77726ca"></a>beacon：游標跑去哪了？<br />
+<div class="outline-text-4" id="text-2-8-3">
+<ul class="org-ul">
+<li><p>
+<b>用途</b>：每次畫面捲動或切換視窗後，游標所在的位置會閃過一道漸層的光，讓你一眼找到游標。功能很小，但很有趣，上課投影時也方便同學跟上我在看哪一行。<br />
+</p>
+
+<div id="org8e97357" class="figure">
+<p><img src="images/beacon.gif" alt="beacon.gif" width="600" /><br />
+</p>
+<p><span class="figure-number">Figure 9: </span>beacon 的效果(取自 <a href="https://github.com/Malabarba/beacon">beacon 的 README</a>)</p>
+</div></li>
+<li><b>我怎麼用</b>：開了就自動生效；也可以用 <code>M-x beacon-blink</code> 手動閃一下。<br /></li>
+<li><b>安裝</b>：<br />
+<ul class="org-ul">
+<li>Doom：在 <code>packages.el</code> 加 <code>(package! beacon)</code>，再放設定。<br /></li>
+<li><p>
+一般 Emacs：<br />
+</p>
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">use-package</span> beacon
+  <span class="org-builtin">:config</span>
+  (<span class="org-keyword">setq</span> beacon-size 50              <span class="org-comment-delimiter">; </span><span class="org-comment">&#20809;&#26781;&#30340;&#38263;&#24230;
+</span>        beacon-blink-delay 0.7      <span class="org-comment-delimiter">; </span><span class="org-comment">&#20572;&#30041;&#22810;&#20037;&#24460;&#38283;&#22987;&#28040;&#22833;(&#31186;)
+</span>        beacon-color <span class="org-string">"#286a99"</span>)     <span class="org-comment-delimiter">; </span><span class="org-comment">&#38991;&#33394;
+</span>  (beacon-mode 1))
+</code></pre>
+</div></li>
+</ul></li>
+<li><b>連結</b>：<a href="https://github.com/Malabarba/beacon">Malabarba/beacon</a><br /></li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgec39519" class="outline-2">
+<h2 id="orgec39519"><span class="section-number-2">3.</span> Key-binds</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org48d91c8" class="outline-3">
+<h3 id="org48d91c8"><span class="section-number-3">3.1.</span> tramp</h3>
+<div class="outline-text-3" id="text-3-1">
 <ul class="org-ul">
 <li>open file: c-x-f /sshx:user@ip<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org06fde3a" class="outline-3">
-<h3 id="org06fde3a"><span class="section-number-3">1.2.</span> Run all code block in org file</h3>
-<div class="outline-text-3" id="text-1-2">
+<div id="outline-container-org0c70d62" class="outline-3">
+<h3 id="org0c70d62"><span class="section-number-3">3.2.</span> Run all code block in org file</h3>
+<div class="outline-text-3" id="text-3-2">
 <ul class="org-ul">
 <li>C-c C-v b<br /></li>
 <li>C-c C-v C-b<br /></li>
@@ -315,33 +1747,33 @@
 <li>Change status: Shift + Left/Right (TODO/DONE)<br /></li>
 <li>Scheduling task: C-c C-s<br /></li>
 <li>Add deadline: C-c C-d<br /></li>
-<li>Display the week&rsquo;s scheduled item: C-c a a<br /></li>
+<li>Display the week's scheduled item: C-c a a<br /></li>
 <li>Add tags: C-c C-c<br /></li>
 <li>Sparse tree: C-c /<br /></li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-orge09e208" class="outline-2">
-<h2 id="orge09e208"><span class="section-number-2">2.</span> Drawing Diagram</h2>
-<div class="outline-text-2" id="text-2">
+<div id="outline-container-org09260b6" class="outline-2">
+<h2 id="org09260b6"><span class="section-number-2">4.</span> Drawing Diagram</h2>
+<div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org20f8ab5" class="outline-3">
-<h3 id="org20f8ab5"><span class="section-number-3">2.1.</span> Ditaa</h3>
-<div class="outline-text-3" id="text-2-1">
+<div id="outline-container-org372424f" class="outline-3">
+<h3 id="org372424f"><span class="section-number-3">4.1.</span> Ditaa</h3>
+<div class="outline-text-3" id="text-4-1">
 <ul class="org-ul">
 <li><a href="http://ditaa.sourceforge.net/#usage">Ditaa</a><br /></li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-org291072f" class="outline-2">
-<h2 id="org291072f"><span class="section-number-2">3.</span> Multiple-cursors</h2>
-<div class="outline-text-2" id="text-3">
+<div id="outline-container-org7b935fe" class="outline-2">
+<h2 id="org7b935fe"><span class="section-number-2">5.</span> Multiple-cursors</h2>
+<div class="outline-text-2" id="text-5">
 </div>
-<div id="outline-container-orgadfcaab" class="outline-3">
-<h3 id="orgadfcaab"><span class="section-number-3">3.1.</span> find all like this</h3>
-<div class="outline-text-3" id="text-3-1">
+<div id="outline-container-org21459e2" class="outline-3">
+<h3 id="org21459e2"><span class="section-number-3">5.1.</span> find all like this</h3>
+<div class="outline-text-3" id="text-5-1">
 <ol class="org-ol">
 <li>mark the word<br /></li>
 <li>C-c m t<br /></li>
@@ -349,21 +1781,21 @@
 </div>
 </div>
 </div>
-<div id="outline-container-org441fdfa" class="outline-2">
-<h2 id="org441fdfa"><span class="section-number-2">4.</span> Open/Edit file</h2>
-<div class="outline-text-2" id="text-4">
+<div id="outline-container-org5c6a3f1" class="outline-2">
+<h2 id="org5c6a3f1"><span class="section-number-2">6.</span> Open/Edit file</h2>
+<div class="outline-text-2" id="text-6">
 <ul class="org-ul">
 <li>Edit file with super-user rights: C-x C-f /su::/etc/hostname<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org89190af" class="outline-2">
-<h2 id="org89190af"><span class="section-number-2">5.</span> Org</h2>
-<div class="outline-text-2" id="text-5">
+<div id="outline-container-org6eac597" class="outline-2">
+<h2 id="org6eac597"><span class="section-number-2">7.</span> Org</h2>
+<div class="outline-text-2" id="text-7">
 </div>
-<div id="outline-container-org3537ace" class="outline-3">
-<h3 id="org3537ace"><span class="section-number-3">5.1.</span> navigation</h3>
-<div class="outline-text-3" id="text-5-1">
+<div id="outline-container-org923e676" class="outline-3">
+<h3 id="org923e676"><span class="section-number-3">7.1.</span> navigation</h3>
+<div class="outline-text-3" id="text-7-1">
 <ul class="org-ul">
 <li>c-c c-f: Next section<br /></li>
 <li>c-c c-b: previous section<br /></li>
@@ -371,76 +1803,76 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org9a635cb" class="outline-3">
-<h3 id="org9a635cb"><span class="section-number-3">5.2.</span> quick tag</h3>
-<div class="outline-text-3" id="text-5-2">
+<div id="outline-container-orgaa6bd11" class="outline-3">
+<h3 id="orgaa6bd11"><span class="section-number-3">7.2.</span> quick tag</h3>
+<div class="outline-text-3" id="text-7-2">
 <ul class="org-ul">
 <li>c-q<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org342e974" class="outline-3">
-<h3 id="org342e974"><span class="section-number-3">5.3.</span> src-block</h3>
-<div class="outline-text-3" id="text-5-3">
+<div id="outline-container-org3b7500e" class="outline-3">
+<h3 id="org3b7500e"><span class="section-number-3">7.3.</span> src-block</h3>
+<div class="outline-text-3" id="text-7-3">
 <p>
 src-block in src-block or * in src-block<br />
 </p>
-<pre class="example" id="orgab2fc2c">
+<pre class="example" id="org7d829c2">
 * User-defined Markers
 ** MARKER_1
 </pre>
 <p>
 or<br />
 </p>
-<pre class="example" id="org4fb9658">
+<pre class="example" id="org64e8247">
 #+begin_src emacs-lisp
 (+ 3 2)
 #+end_src
 </pre>
 </div>
 </div>
-<div id="outline-container-orgc7b90c1" class="outline-3">
-<h3 id="orgc7b90c1"><span class="section-number-3">5.4.</span> Drag Imagte to org</h3>
-<div class="outline-text-3" id="text-5-4">
+<div id="outline-container-org296a231" class="outline-3">
+<h3 id="org296a231"><span class="section-number-3">7.4.</span> Drag Imagte to org</h3>
+<div class="outline-text-3" id="text-7-4">
 <ul class="org-ul">
 <li><a href="https://github.com/abo-abo/org-download"> abo-abo / org-download </a><br /></li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-org31a5245" class="outline-2">
-<h2 id="org31a5245"><span class="section-number-2">6.</span> Magit</h2>
-<div class="outline-text-2" id="text-6">
+<div id="outline-container-orgb651cc9" class="outline-2">
+<h2 id="orgb651cc9"><span class="section-number-2">8.</span> Magit</h2>
+<div class="outline-text-2" id="text-8">
 <ul class="org-ul">
 <li>Ctrl-x g 啟動 magit<br /></li>
 <li><a href="https://medium.com/%E9%80%B2%E6%93%8A%E7%9A%84-git-git-git/%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B-%E7%94%A8github-pages-%E4%B8%8A%E5%82%B3%E9%9D%9C%E6%85%8B%E7%B6%B2%E7%AB%99-fa2ae83e6276">從零開始: 用github pages 上傳靜態網站</a><br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org2cad5d1" class="outline-2">
-<h2 id="org2cad5d1"><span class="section-number-2">7.</span> GDB</h2>
-<div class="outline-text-2" id="text-7">
+<div id="outline-container-orga8812b1" class="outline-2">
+<h2 id="orga8812b1"><span class="section-number-2">9.</span> GDB</h2>
+<div class="outline-text-2" id="text-9">
 </div>
-<div id="outline-container-orgc5a2bf5" class="outline-3">
-<h3 id="orgc5a2bf5"><span class="section-number-3">7.1.</span> <a href="http://wiki.lazarus.freepascal.org/GDB_on_OS_X_Mavericks_and_Xcode_5">GDB on OS X configuration</a></h3>
+<div id="outline-container-org9bb0ccd" class="outline-3">
+<h3 id="org9bb0ccd"><span class="section-number-3">9.1.</span> <a href="http://wiki.lazarus.freepascal.org/GDB_on_OS_X_Mavericks_and_Xcode_5">GDB on OS X configuration</a></h3>
 </div>
 </div>
-<div id="outline-container-orgbb71d18" class="outline-2">
-<h2 id="orgbb71d18"><span class="section-number-2">8.</span> PTT</h2>
-<div class="outline-text-2" id="text-8">
+<div id="outline-container-orgfafc8e7" class="outline-2">
+<h2 id="orgfafc8e7"><span class="section-number-2">10.</span> PTT</h2>
+<div class="outline-text-2" id="text-10">
 <ul class="org-ul">
 <li>M-x ansi-term<br /></li>
 <li>luit -encoding big5 telnet bbs.ptt.cc<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcc1d4f0" class="outline-2">
-<h2 id="orgcc1d4f0"><span class="section-number-2">9.</span> IRC</h2>
-<div class="outline-text-2" id="text-9">
+<div id="outline-container-org13ee134" class="outline-2">
+<h2 id="org13ee134"><span class="section-number-2">11.</span> IRC</h2>
+<div class="outline-text-2" id="text-11">
 </div>
-<div id="outline-container-org420e2b4" class="outline-3">
-<h3 id="org420e2b4"><span class="section-number-3">9.1.</span> 基本操作</h3>
-<div class="outline-text-3" id="text-9-1">
+<div id="outline-container-org7535ddc" class="outline-3">
+<h3 id="org7535ddc"><span class="section-number-3">11.1.</span> 基本操作</h3>
+<div class="outline-text-3" id="text-11-1">
 <ul class="org-ul">
 <li>/msg nickserv help	 注冊 nickname<br /></li>
 <li>/nick 名字	 改名字<br /></li>
@@ -456,7 +1888,7 @@ or<br />
 <li>/away 原因	 暫時離開，並留下原因<br /></li>
 <li>/invite 昵稱 #房間名	 邀請某人到指定房間<br /></li>
 <li>/kick #房間名 昵稱 原因	 剔出某人，附上原因，需要權限<br /></li>
-<li>/topic #房間名&rsquo; 房間主題	 如果你是房間主持人，可以改變房間的主題<br /></li>
+<li>/topic #房間名' 房間主題	 如果你是房間主持人，可以改變房間的主題<br /></li>
 <li>/me 您要作的動作	 向當前聊天室中發送一個動作 (動作使用第三人稱陳述，例如 /me jumps)<br /></li>
 <li>/msg 昵稱(或#房間) 有要說的話	 向某人發信息<br /></li>
 <li>/query 昵稱 要說的話	 私聊<br /></li>
@@ -482,32 +1914,32 @@ or<br />
 </div>
 </div>
 </div>
-<div id="outline-container-org435bd13" class="outline-2">
-<h2 id="org435bd13"><span class="section-number-2">10.</span> Operation</h2>
-<div class="outline-text-2" id="text-10">
+<div id="outline-container-org9fcdd3c" class="outline-2">
+<h2 id="org9fcdd3c"><span class="section-number-2">12.</span> Operation</h2>
+<div class="outline-text-2" id="text-12">
 </div>
-<div id="outline-container-org8bceabf" class="outline-3">
-<h3 id="org8bceabf"><span class="section-number-3">10.1.</span> 查 k 一下那些鍵衝突</h3>
-<div class="outline-text-3" id="text-10-1">
+<div id="outline-container-orgcb4ab2b" class="outline-3">
+<h3 id="orgcb4ab2b"><span class="section-number-3">12.1.</span> 查 k 一下那些鍵衝突</h3>
+<div class="outline-text-3" id="text-12-1">
 <ul class="org-ul">
 <li>C-h k<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc73bb02" class="outline-3">
-<h3 id="orgc73bb02"><span class="section-number-3">10.2.</span> C/C++</h3>
-<div class="outline-text-3" id="text-10-2">
+<div id="outline-container-org7e76ef1" class="outline-3">
+<h3 id="org7e76ef1"><span class="section-number-3">12.2.</span> C/C++</h3>
+<div class="outline-text-3" id="text-12-2">
 </div>
 <ol class="org-ol">
-<li><a id="org4239d3c"></a>Editor<br />
-<div class="outline-text-4" id="text-10-2-1">
+<li><a id="org89614db"></a>Editor<br />
+<div class="outline-text-4" id="text-12-2-1">
 <ul class="org-ul">
 <li>選定區域、ESC、Ctrl-\ 重新排版<br /></li>
 </ul>
 </div>
 </li>
-<li><a id="orgb249c19"></a>Compile<br />
-<div class="outline-text-4" id="text-10-2-2">
+<li><a id="org8e918cf"></a>Compile<br />
+<div class="outline-text-4" id="text-12-2-2">
 <ul class="org-ul">
 <li>M-x Compile<br /></li>
 <li>g++ test.cpp -o test -Wall<br /></li>
@@ -516,11 +1948,11 @@ or<br />
 </li>
 </ol>
 </div>
-<div id="outline-container-org7d12d21" class="outline-3">
-<h3 id="org7d12d21"><span class="section-number-3">10.3.</span> 檔案</h3>
-<div class="outline-text-3" id="text-10-3">
+<div id="outline-container-org07c4026" class="outline-3">
+<h3 id="org07c4026"><span class="section-number-3">12.3.</span> 檔案</h3>
+<div class="outline-text-3" id="text-12-3">
 <ul class="org-ul">
-<li>Ctrl-x Ctrl-f 開啟檔案(不給檔名直接&ldquo;enter&rdquo;鍵可以在 mini buffer 中用選的)<br /></li>
+<li>Ctrl-x Ctrl-f 開啟檔案(不給檔名直接"enter"鍵可以在 mini buffer 中用選的)<br /></li>
 <li>Ctrl-x i 插入檔案到目前游標位置<br /></li>
 <li>Ctrl-x d 開啟目錄<br /></li>
 <li>Ctrl-x Ctrl-s 存檔<br /></li>
@@ -528,26 +1960,26 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-org9268574" class="outline-3">
-<h3 id="org9268574"><span class="section-number-3">10.4.</span> 游標移動</h3>
-<div class="outline-text-3" id="text-10-4">
+<div id="outline-container-org54d87ab" class="outline-3">
+<h3 id="org54d87ab"><span class="section-number-3">12.4.</span> 游標移動</h3>
+<div class="outline-text-3" id="text-12-4">
 <ul class="org-ul">
 <li>Meta-m 移到本列第一個（非空白）字元<br /></li>
-<li>Ctrl-a 移到列首 (等同於 &ldquo;Home&rdquo;)<br /></li>
-<li>Ctrl-e 移到列尾 (等同於 &ldquo;End&rdquo;)<br /></li>
+<li>Ctrl-a 移到列首 (等同於 "Home")<br /></li>
+<li>Ctrl-e 移到列尾 (等同於 "End")<br /></li>
 <li>Meta-a 移到句首 (emacs 似乎不能辨別中文句號，而變成跳到下一段)<br /></li>
 <li>Meta-e 移到句尾 (emacs 似乎不能辨別中文句號，而變成跳到下一段)<br /></li>
-<li>Ctrl-f 往前移動一個字元 (等同於 &ldquo;向左&rdquo;)<br /></li>
-<li>Ctrl-b 往後移動一個字元 (等同於 &ldquo;向右&rdquo;)<br /></li>
-<li>Meta-f 往前移一個字 (等同於 Ctrl-&ldquo;向左&rdquo; 或 Meta-&ldquo;向左&rdquo;)<br /></li>
-<li>Meta-b 往後移一個字 (等同於 Ctrl-&ldquo;向右&rdquo; 或 Meta-&ldquo;向右&rdquo; )<br /></li>
+<li>Ctrl-f 往前移動一個字元 (等同於 "向左")<br /></li>
+<li>Ctrl-b 往後移動一個字元 (等同於 "向右")<br /></li>
+<li>Meta-f 往前移一個字 (等同於 Ctrl-"向左" 或 Meta-"向左")<br /></li>
+<li>Meta-b 往後移一個字 (等同於 Ctrl-"向右" 或 Meta-"向右" )<br /></li>
 <li>Meta-[ 往前移一段<br /></li>
-<li>Ctrl-&ldquo;Home&rdquo; 移到檔頭<br /></li>
-<li>Ctrl-&ldquo;End&rdquo; 移到檔尾<br /></li>
+<li>Ctrl-"Home" 移到檔頭<br /></li>
+<li>Ctrl-"End" 移到檔尾<br /></li>
 <li>Meta-&lt; 移到檔頭 (只限於在 Xemacs 下，emacs 下似乎被 gcin 的 Alt-Shift 片語輸入用法搶掉了)<br /></li>
 <li>Meta-&gt; 移到檔尾 (只限於在 Xemacs 下，emacs 下似乎被 gcin 的 Alt-Shift 片語輸入用法搶掉了)<br /></li>
-<li>Ctrl-n 向下移動一行 (等同於 &ldquo;向下&rdquo;)<br /></li>
-<li>Ctrl-p 向上移動一行 (等同於 &ldquo;向上&rdquo;)<br /></li>
+<li>Ctrl-n 向下移動一行 (等同於 "向下")<br /></li>
+<li>Ctrl-p 向上移動一行 (等同於 "向上")<br /></li>
 <li>Meta-r 移到左中行 Move point to left margin, vertically centered in the window (move-to-window-line). Text does not move on the screen.<br /></li>
 <li>Ctrl-v 翻下一頁<br /></li>
 <li>Meta-v 翻上一頁<br /></li>
@@ -555,9 +1987,9 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-orge0bd582" class="outline-3">
-<h3 id="orge0bd582"><span class="section-number-3">10.5.</span> 關於命令本身的命令</h3>
-<div class="outline-text-3" id="text-10-5">
+<div id="outline-container-orgae8ce32" class="outline-3">
+<h3 id="orgae8ce32"><span class="section-number-3">12.5.</span> 關於命令本身的命令</h3>
+<div class="outline-text-3" id="text-12-5">
 <ul class="org-ul">
 <li>Meta-x 輸入命令(例如按 Meta-x 後輸入 goto-line 就可以跳行)<br /></li>
 <li>Ctrl-g 中斷命令(有時按錯了 hot key,要退出來)<br /></li>
@@ -568,26 +2000,26 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-orge56b5da" class="outline-3">
-<h3 id="orge56b5da"><span class="section-number-3">10.6.</span> 離開</h3>
-<div class="outline-text-3" id="text-10-6">
+<div id="outline-container-org61662e6" class="outline-3">
+<h3 id="org61662e6"><span class="section-number-3">12.6.</span> 離開</h3>
+<div class="outline-text-3" id="text-12-6">
 <ul class="org-ul">
 <li>Ctrl-z 文字作業環境:暫停 emacs ，回到 shell 命令列，或在 X 視窗裡，最小化窗框(frame)<br /></li>
 <li>Ctrl-x Ctrl-c 離開 Emacs (save-buffers-kill-emacs)<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb134228" class="outline-3">
-<h3 id="orgb134228"><span class="section-number-3">10.7.</span> 區塊(region)</h3>
-<div class="outline-text-3" id="text-10-7">
+<div id="outline-container-org328de44" class="outline-3">
+<h3 id="org328de44"><span class="section-number-3">12.7.</span> 區塊(region)</h3>
+<div class="outline-text-3" id="text-12-7">
 <ul class="org-ul">
-<li>emacs 的區塊 Active 時會反白你所選的範圍，有兩種形式，此時可以用 Ctrl-w 砍掉反白區 Ctrl-x TAB indent 反白區&#x2026;等下命令的方式。另外就是像 pe2 一樣,標選區塊頭尾後來 copy &#x2026;.<br /></li>
+<li>emacs 的區塊 Active 時會反白你所選的範圍，有兩種形式，此時可以用 Ctrl-w 砍掉反白區 Ctrl-x TAB indent 反白區&hellip;等下命令的方式。另外就是像 pe2 一樣,標選區塊頭尾後來 copy &hellip;.<br /></li>
 <li>一般說來在 X 視窗下，用滑鼠就可以標示文字了，只要用滑鼠左鍵標好然後移動游標到區域的末端，然後用就可以用<br /></li>
 <li>滑鼠中鍵 貼上<br /></li>
-<li>滑鼠右鍵連按兩下 剪下 (或按 &ldquo;Del&rdquo;)<br /></li>
+<li>滑鼠右鍵連按兩下 剪下 (或按 "Del")<br /></li>
 <li></li>
 
-<li>Ctrl-@ 開始區塊標示 (等同於 Ctrl-&ldquo;SPC&rdquo; )<br /></li>
+<li>Ctrl-@ 開始區塊標示 (等同於 Ctrl-"SPC" )<br /></li>
 <li>Ctrl-x h 標示整個編輯區(等同於整個檔案)<br /></li>
 <li>Ctrl-w 剪下標記的區塊<br /></li>
 <li>Ctrl-y 把剛剛砍掉的或在區塊中的文字貼回<br /></li>
@@ -595,14 +2027,14 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbac5f0f" class="outline-3">
-<h3 id="orgbac5f0f"><span class="section-number-3">10.8.</span> 檔案緩衝區(buffer)與多重視窗(window)/窗框(frame)</h3>
-<div class="outline-text-3" id="text-10-8">
+<div id="outline-container-orgc8d3421" class="outline-3">
+<h3 id="orgc8d3421"><span class="section-number-3">12.8.</span> 檔案緩衝區(buffer)與多重視窗(window)/窗框(frame)</h3>
+<div class="outline-text-3" id="text-12-8">
 <ul class="org-ul">
 <li>Ctrl-x 0 關掉目前視窗<br /></li>
 <li>Ctrl-x 1 砍掉其他所有視窗(只剩一個視窗)<br /></li>
 <li>Ctrl-x 2 在窗框裡創造水平分割視視窗<br /></li>
-<li>Ctrl-x 3 在原本的窗框裡創造垂直新視窗 (等同於 &ldquo;F2&rdquo; 2)<br /></li>
+<li>Ctrl-x 3 在原本的窗框裡創造垂直新視窗 (等同於 "F2" 2)<br /></li>
 <li>Ctrl-x o 跳到別(other 的 o)的視窗去<br /></li>
 <li>Ctrl-x 5 2 開新的窗框<br /></li>
 <li>Ctrl-x 5 0 關閉目前的窗框<br /></li>
@@ -616,9 +2048,9 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbf696db" class="outline-3">
-<h3 id="orgbf696db"><span class="section-number-3">10.9.</span> 巨集</h3>
-<div class="outline-text-3" id="text-10-9">
+<div id="outline-container-org2cd48f0" class="outline-3">
+<h3 id="org2cd48f0"><span class="section-number-3">12.9.</span> 巨集</h3>
+<div class="outline-text-3" id="text-12-9">
 <ul class="org-ul">
 <li>Ctrl-x ( 開始巨集(紀錄你所按的鍵)<br /></li>
 <li>Ctrl-x ) 結束巨集<br /></li>
@@ -626,11 +2058,11 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbd00b8d" class="outline-3">
-<h3 id="orgbd00b8d"><span class="section-number-3">10.10.</span> 說明</h3>
-<div class="outline-text-3" id="text-10-10">
+<div id="outline-container-orgd2a93f4" class="outline-3">
+<h3 id="orgd2a93f4"><span class="section-number-3">12.10.</span> 說明</h3>
+<div class="outline-text-3" id="text-12-10">
 <ul class="org-ul">
-<li>Ctrl-h 啟動說明 (等同於 &ldquo;F1&rdquo; )<br /></li>
+<li>Ctrl-h 啟動說明 (等同於 "F1" )<br /></li>
 <li>Ctrl-h t 使用教學 Emacs Tutotial (help-with-tutorial)<br /></li>
 <li>Ctrl-h b 看熱鍵對應功能<br /></li>
 <li>Ctrl-h k 看 command 對應的 key<br /></li>
@@ -640,9 +2072,9 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-org5bacddc" class="outline-3">
-<h3 id="org5bacddc"><span class="section-number-3">10.11.</span> 刪除</h3>
-<div class="outline-text-3" id="text-10-11">
+<div id="outline-container-org4a6b283" class="outline-3">
+<h3 id="org4a6b283"><span class="section-number-3">12.11.</span> 刪除</h3>
+<div class="outline-text-3" id="text-12-11">
 <ul class="org-ul">
 <li>BS 刪除游標前面的一個字元<br /></li>
 <li>DEL 刪除游標目前指的字元<br /></li>
@@ -654,9 +2086,9 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-org03cba7a" class="outline-3">
-<h3 id="org03cba7a"><span class="section-number-3">10.12.</span> 搜尋/取代</h3>
-<div class="outline-text-3" id="text-10-12">
+<div id="outline-container-orgbb5b33b" class="outline-3">
+<h3 id="orgbb5b33b"><span class="section-number-3">12.12.</span> 搜尋/取代</h3>
+<div class="outline-text-3" id="text-12-12">
 <ul class="org-ul">
 <li>Ctrl-s 搜尋字串(一直按就一直往前尋找)<br /></li>
 <li>Ctrl-r 往後搜尋字串(reverse)<br /></li>
@@ -665,9 +2097,9 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-org3f7dc74" class="outline-3">
-<h3 id="org3f7dc74"><span class="section-number-3">10.13.</span> 其他</h3>
-<div class="outline-text-3" id="text-10-13">
+<div id="outline-container-orge2d62ac" class="outline-3">
+<h3 id="orge2d62ac"><span class="section-number-3">12.13.</span> 其他</h3>
+<div class="outline-text-3" id="text-12-13">
 <ul class="org-ul">
 <li>Meta-t 與前一字兩字互換<br /></li>
 <li>Ctrl-x Ctrl-t 與前一行兩行互換<br /></li>
@@ -677,9 +2109,9 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcef4104" class="outline-3">
-<h3 id="orgcef4104"><span class="section-number-3">10.14.</span> 只適用的命令- F10 功能表 (Menu Bar)</h3>
-<div class="outline-text-3" id="text-10-14">
+<div id="outline-container-org558d2fe" class="outline-3">
+<h3 id="org558d2fe"><span class="section-number-3">12.14.</span> 只適用的命令- F10 功能表 (Menu Bar)</h3>
+<div class="outline-text-3" id="text-12-14">
 <ul class="org-ul">
 <li>Ctrl-g 停止目前工作<br /></li>
 <li>Ctrl-x z 重復最近指令<br /></li>
@@ -687,26 +2119,26 @@ or<br />
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcf0d382" class="outline-3">
-<h3 id="orgcf0d382"><span class="section-number-3">10.15.</span> 取得一 org 檔內所有 linked file 列表</h3>
-<div class="outline-text-3" id="text-10-15">
+<div id="outline-container-org91a5e5a" class="outline-3">
+<h3 id="org91a5e5a"><span class="section-number-3">12.15.</span> 取得一 org 檔內所有 linked file 列表</h3>
+<div class="outline-text-3" id="text-12-15">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp"><span style="color: #51afef;">(</span><span style="color: #a9a1e1;">org-element-map</span> <span style="color: #c678dd;">(</span><span style="color: #a9a1e1;">org-element-parse-buffer</span><span style="color: #c678dd;">)</span> <span style="color: #51afef;">'</span><span style="color: #ECBE7B;">link</span>
-  <span style="color: #c678dd;">(</span><span style="color: #51afef;">lambda</span> <span style="color: #98be65;">(</span>link<span style="color: #98be65;">)</span>
-    <span style="color: #98be65;">(</span><span style="color: #51afef;">when</span> <span style="color: #a9a1e1;">(</span><span style="color: #a9a1e1;">string=</span> <span style="color: #51afef;">(</span><span style="color: #a9a1e1;">org-element-property</span> <span style="color: #c678dd;">:type</span> link<span style="color: #51afef;">)</span> <span style="color: #98be65;">"file"</span><span style="color: #a9a1e1;">)</span>
-      <span style="color: #a9a1e1;">(</span><span style="color: #a9a1e1;">org-element-property</span> <span style="color: #c678dd;">:path</span> link<span style="color: #a9a1e1;">)</span><span style="color: #98be65;">)</span><span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>
-</pre>
+<pre class="src src-emacs-lisp"><code>(org-element-map (org-element-parse-buffer) 'link
+  (<span class="org-keyword">lambda</span> (link)
+    (<span class="org-keyword">when</span> (string= (org-element-property <span class="org-builtin">:type</span> link) <span class="org-string">"file"</span>)
+      (org-element-property <span class="org-builtin">:path</span> link))))
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgfb8582d" class="outline-2">
-<h2 id="orgfb8582d"><span class="section-number-2">11.</span> Table</h2>
-<div class="outline-text-2" id="text-11">
+<div id="outline-container-org0107249" class="outline-2">
+<h2 id="org0107249"><span class="section-number-2">13.</span> Table</h2>
+<div class="outline-text-2" id="text-13">
 </div>
-<div id="outline-container-org42e98e6" class="outline-3">
-<h3 id="org42e98e6"><span class="section-number-3">11.1.</span> Shrink table in org</h3>
-<div class="outline-text-3" id="text-11-1">
+<div id="outline-container-org1030f4f" class="outline-3">
+<h3 id="org1030f4f"><span class="section-number-3">13.1.</span> Shrink table in org</h3>
+<div class="outline-text-3" id="text-13-1">
 <p>
 For example, here are the first two lines of a table:<br />
 </p>
@@ -738,8 +2170,8 @@ But to make it working in Org 9.2+ you have to<br />
 <li>set variable org-startup-align-all-table to have this behaviour in all buffers by default.<br /></li>
 </ol>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp"><span style="color: #51afef;">(</span><span style="color: #51afef;">setq</span> org-startup-align-all-table t<span style="color: #51afef;">)</span>
-</pre>
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">setq</span> org-startup-align-all-table t)
+</code></pre>
 </div>
 
 <p>
@@ -747,59 +2179,59 @@ order for this to take effect, you will need to either revert (i.e. reload) the 
 </p>
 </div>
 </div>
-<div id="outline-container-org143b981" class="outline-3">
-<h3 id="org143b981"><span class="section-number-3">11.2.</span> Create fixed column table</h3>
-<div class="outline-text-3" id="text-11-2">
+<div id="outline-container-org476d901" class="outline-3">
+<h3 id="org476d901"><span class="section-number-3">13.2.</span> Create fixed column table</h3>
+<div class="outline-text-3" id="text-13-2">
 <ul class="org-ul">
 <li>C-c ~<br /></li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-org10ff90b" class="outline-2">
-<h2 id="org10ff90b"><span class="section-number-2">12.</span> Dired</h2>
-<div class="outline-text-2" id="text-12">
+<div id="outline-container-orgdc01978" class="outline-2">
+<h2 id="orgdc01978"><span class="section-number-2">14.</span> Dired</h2>
+<div class="outline-text-2" id="text-14">
 <ul class="org-ul">
 <li>C-x C-j: 移至上一層目錄<br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org336fd37" class="outline-2">
-<h2 id="org336fd37"><span class="section-number-2">13.</span> Mail</h2>
-<div class="outline-text-2" id="text-13">
+<div id="outline-container-org944129d" class="outline-2">
+<h2 id="org944129d"><span class="section-number-2">15.</span> Mail</h2>
+<div class="outline-text-2" id="text-15">
 </div>
-<div id="outline-container-org7f8eb5c" class="outline-3">
-<h3 id="org7f8eb5c"><span class="section-number-3">13.1.</span> Mu4e</h3>
-<div class="outline-text-3" id="text-13-1">
+<div id="outline-container-org7c8fed3" class="outline-3">
+<h3 id="org7c8fed3"><span class="section-number-3">15.1.</span> Mu4e</h3>
+<div class="outline-text-3" id="text-15-1">
 <ul class="org-ul">
 <li><a href="https://www.djcbsoftware.nl/code/mu/mu4e/Contexts-example.html">mu4e contexts example</a><br /></li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf97ce4b" class="outline-2">
-<h2 id="orgf97ce4b"><span class="section-number-2">14.</span> Writing</h2>
-<div class="outline-text-2" id="text-14">
+<div id="outline-container-org6aa3460" class="outline-2">
+<h2 id="org6aa3460"><span class="section-number-2">16.</span> Writing</h2>
+<div class="outline-text-2" id="text-16">
 </div>
-<div id="outline-container-org5e244e5" class="outline-3">
-<h3 id="org5e244e5"><span class="section-number-3">14.1.</span> spell</h3>
-<div class="outline-text-3" id="text-14-1">
+<div id="outline-container-org301e4ca" class="outline-3">
+<h3 id="org301e4ca"><span class="section-number-3">16.1.</span> spell</h3>
+<div class="outline-text-3" id="text-16-1">
 <ul class="org-ul">
 <li><a href="https://github.com/agzam/mw-thesaurus.el">mw-thesaurus</a><br /></li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-org7739bbc" class="outline-2">
-<h2 id="org7739bbc"><span class="section-number-2">15.</span> GUI</h2>
-<div class="outline-text-2" id="text-15">
+<div id="outline-container-orga271322" class="outline-2">
+<h2 id="orga271322"><span class="section-number-2">17.</span> GUI</h2>
+<div class="outline-text-2" id="text-17">
 </div>
-<div id="outline-container-org160553f" class="outline-3">
-<h3 id="org160553f"><span class="section-number-3">15.1.</span> <a href="https://www.zhihu.com/question/52693161">spacemacs中,如何为中英文设置不同的字体?</a></h3>
+<div id="outline-container-org1f5fdc7" class="outline-3">
+<h3 id="org1f5fdc7"><span class="section-number-3">17.1.</span> <a href="https://www.zhihu.com/question/52693161">spacemacs中,如何为中英文设置不同的字体?</a></h3>
 </div>
-<div id="outline-container-org290d1e6" class="outline-3">
-<h3 id="org290d1e6"><span class="section-number-3">15.2.</span> <span class="todo TODO">TODO</span> Xwidgets</h3>
-<div class="outline-text-3" id="text-15-2">
+<div id="outline-container-orgb010a8c" class="outline-3">
+<h3 id="orgb010a8c"><span class="section-number-3">17.2.</span> <span class="todo TODO">TODO</span> Xwidgets</h3>
+<div class="outline-text-3" id="text-17-2">
 <ul class="org-ul">
 <li><a href="https://macowners.club/posts/using-xwidgets-on-macos/"> Using Emacs support for Xwidgets on macOS </a><br /></li>
 <li><a href="https://github.com/domtronn/all-the-icons.el"> domtronn /all-the-icons.el</a><br /></li>
@@ -807,94 +2239,94 @@ order for this to take effect, you will need to either revert (i.e. reload) the 
 </div>
 </div>
 </div>
-<div id="outline-container-org8309262" class="outline-2">
-<h2 id="org8309262"><span class="section-number-2">16.</span> Theme</h2>
-<div class="outline-text-2" id="text-16">
+<div id="outline-container-orgdd1134a" class="outline-2">
+<h2 id="orgdd1134a"><span class="section-number-2">18.</span> Theme</h2>
+<div class="outline-text-2" id="text-18">
 <ul class="org-ul">
 <li><a href="https://emacs-china.org/t/emacs/10167">推荐几个好看的emacs主题</a><br /></li>
 </ul>
 </div>
-<div id="outline-container-orgac8a6fe" class="outline-3">
-<h3 id="orgac8a6fe"><span class="section-number-3">16.1.</span> Transparent background</h3>
-<div class="outline-text-3" id="text-16-1">
+<div id="outline-container-orge481c24" class="outline-3">
+<h3 id="orge481c24"><span class="section-number-3">18.1.</span> Transparent background</h3>
+<div class="outline-text-3" id="text-18-1">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp"><span style="color: #51afef;">(</span><span style="color: #a9a1e1;">set-frame-parameter</span> nil <span style="color: #51afef;">'</span><span style="color: #ECBE7B;">alpha-background</span> <span style="color: #da8548; font-weight: bold;">100</span><span style="color: #51afef;">)</span> <span style="color: #5B6268;">; </span><span style="color: #5B6268;">For current frame</span>
-<span style="color: #51afef;">(</span><span style="color: #a9a1e1;">add-to-list</span> <span style="color: #51afef;">'</span><span style="color: #dcaeea;">default-frame-alist</span> <span style="color: #51afef;">'</span><span style="color: #c678dd;">(</span>alpha-background . <span style="color: #da8548; font-weight: bold;">100</span><span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span> <span style="color: #5B6268;">; </span><span style="color: #5B6268;">For all new frames henceforth</span>
-</pre>
+<pre class="src src-emacs-lisp"><code>(set-frame-parameter nil 'alpha-background 100) <span class="org-comment-delimiter">; </span><span class="org-comment">For current frame
+</span>(add-to-list 'default-frame-alist '(alpha-background . 100)) <span class="org-comment-delimiter">; </span><span class="org-comment">For all new frames henceforth</span>
+</code></pre>
 </div>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp"><span style="color: #51afef;">(</span><span style="color: #51afef;">defun</span> <span style="color: #c678dd;">kb/toggle-window-transparency</span> <span style="color: #c678dd;">()</span>
-  <span style="color: #83898d;">"Toggle transparency."</span>
-  <span style="color: #c678dd;">(</span><span style="color: #51afef;">interactive</span><span style="color: #c678dd;">)</span>
-  <span style="color: #c678dd;">(</span><span style="color: #51afef;">let</span> <span style="color: #98be65;">(</span><span style="color: #a9a1e1;">(</span>alpha-transparency <span style="color: #da8548; font-weight: bold;">75</span><span style="color: #a9a1e1;">)</span><span style="color: #98be65;">)</span>
-    <span style="color: #98be65;">(</span><span style="color: #51afef;">pcase</span> <span style="color: #a9a1e1;">(</span><span style="color: #a9a1e1;">frame-parameter</span> nil <span style="color: #51afef;">'</span><span style="color: #ECBE7B;">alpha-background</span><span style="color: #a9a1e1;">)</span>
-      <span style="color: #a9a1e1;">(</span>alpha-transparency <span style="color: #51afef;">(</span><span style="color: #a9a1e1;">set-frame-parameter</span> nil <span style="color: #51afef;">'</span><span style="color: #ECBE7B;">alpha-background</span> <span style="color: #da8548; font-weight: bold;">100</span><span style="color: #51afef;">)</span><span style="color: #a9a1e1;">)</span>
-      <span style="color: #a9a1e1;">(</span>t <span style="color: #51afef;">(</span><span style="color: #a9a1e1;">set-frame-parameter</span> nil <span style="color: #51afef;">'</span><span style="color: #ECBE7B;">alpha-background</span> alpha-transparency<span style="color: #51afef;">)</span><span style="color: #a9a1e1;">)</span><span style="color: #98be65;">)</span><span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>
-</pre>
+<pre class="src src-emacs-lisp"><code>(<span class="org-keyword">defun</span> <span class="org-function-name">kb/toggle-window-transparency</span> ()
+  <span class="org-doc">"Toggle transparency."</span>
+  (<span class="org-keyword">interactive</span>)
+  (<span class="org-keyword">let</span> ((alpha-transparency 75))
+    (<span class="org-keyword">pcase</span> (frame-parameter nil 'alpha-background)
+      (alpha-transparency (set-frame-parameter nil 'alpha-background 100))
+      (t (set-frame-parameter nil 'alpha-background alpha-transparency)))))
+</code></pre>
 </div>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp"><span style="color: #51afef;">(</span><span style="color: #a9a1e1;">set-frame-parameter</span> <span style="color: #c678dd;">(</span><span style="color: #a9a1e1;">selected-frame</span><span style="color: #c678dd;">)</span> <span style="color: #51afef;">'</span><span style="color: #ECBE7B;">alpha</span> <span style="color: #51afef;">'</span><span style="color: #c678dd;">(</span><span style="color: #da8548; font-weight: bold;">85</span> <span style="color: #da8548; font-weight: bold;">85</span><span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>
-<span style="color: #51afef;">(</span><span style="color: #a9a1e1;">add-to-list</span> <span style="color: #51afef;">'</span><span style="color: #dcaeea;">default-frame-alist</span> <span style="color: #51afef;">'</span><span style="color: #c678dd;">(</span>alpha <span style="color: #da8548; font-weight: bold;">85</span> <span style="color: #da8548; font-weight: bold;">85</span><span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>
-</pre>
+<pre class="src src-emacs-lisp"><code>(set-frame-parameter (selected-frame) 'alpha '(85 85))
+(add-to-list 'default-frame-alist '(alpha 85 85))
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp"><span style="color: #51afef;">(</span><span style="color: #a9a1e1;">set-frame-parameter</span> <span style="color: #c678dd;">(</span><span style="color: #a9a1e1;">selected-frame</span><span style="color: #c678dd;">)</span> <span style="color: #51afef;">'</span><span style="color: #ECBE7B;">alpha</span> <span style="color: #51afef;">'</span><span style="color: #c678dd;">(</span><span style="color: #da8548; font-weight: bold;">85</span> <span style="color: #da8548; font-weight: bold;">85</span><span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>
-<span style="color: #51afef;">(</span><span style="color: #a9a1e1;">add-to-list</span> <span style="color: #51afef;">'</span><span style="color: #dcaeea;">default-frame-alist</span> <span style="color: #51afef;">'</span><span style="color: #c678dd;">(</span>alpha <span style="color: #da8548; font-weight: bold;">85</span> <span style="color: #da8548; font-weight: bold;">85</span><span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>
-<span style="color: #51afef;">(</span><span style="color: #a9a1e1;">set-face-attribute</span> <span style="color: #51afef;">'</span><span style="color: #ECBE7B;">default</span> nil <span style="color: #c678dd;">:background</span> <span style="color: #98be65;">"black"</span>
-  <span style="color: #c678dd;">:foreground</span> <span style="color: #98be65;">"white"</span> <span style="color: #c678dd;">:font</span> <span style="color: #98be65;">"Courier"</span> <span style="color: #c678dd;">:height</span> <span style="color: #da8548; font-weight: bold;">180</span><span style="color: #51afef;">)</span>
-</pre>
+<pre class="src src-emacs-lisp"><code>(set-frame-parameter (selected-frame) 'alpha '(85 85))
+(add-to-list 'default-frame-alist '(alpha 85 85))
+(set-face-attribute 'default nil <span class="org-builtin">:background</span> <span class="org-string">"black"</span>
+  <span class="org-builtin">:foreground</span> <span class="org-string">"white"</span> <span class="org-builtin">:font</span> <span class="org-string">"Courier"</span> <span class="org-builtin">:height</span> 180)
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp"><span style="color: #51afef;">(</span><span style="color: #a9a1e1;">set-frame-parameter</span> <span style="color: #c678dd;">(</span><span style="color: #a9a1e1;">selected-frame</span><span style="color: #c678dd;">)</span> <span style="color: #51afef;">'</span><span style="color: #ECBE7B;">alpha</span> <span style="color: #51afef;">'</span><span style="color: #c678dd;">(</span><span style="color: #da8548; font-weight: bold;">0</span> <span style="color: #da8548; font-weight: bold;">0</span><span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>
+<pre class="src src-emacs-lisp"><code>(set-frame-parameter (selected-frame) 'alpha '(0 0))
 
-<span style="color: #51afef;">(</span><span style="color: #a9a1e1;">add-to-list</span> <span style="color: #51afef;">'</span><span style="color: #dcaeea;">default-frame-alist</span> <span style="color: #51afef;">'</span><span style="color: #c678dd;">(</span>alpha <span style="color: #da8548; font-weight: bold;">0</span> <span style="color: #da8548; font-weight: bold;">0</span><span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>
+(add-to-list 'default-frame-alist '(alpha 0 0))
 
-<span style="color: #51afef;">(</span><span style="color: #a9a1e1;">set-face-attribute</span> <span style="color: #51afef;">'</span><span style="color: #ECBE7B;">default</span> nil <span style="color: #c678dd;">:background</span> <span style="color: #98be65;">"white"</span>
-    <span style="color: #c678dd;">:foreground</span> <span style="color: #98be65;">"black"</span> <span style="color: #c678dd;">:font</span> <span style="color: #98be65;">"Courier"</span> <span style="color: #c678dd;">:height</span> <span style="color: #da8548; font-weight: bold;">180</span><span style="color: #51afef;">)</span>
+(set-face-attribute 'default nil <span class="org-builtin">:background</span> <span class="org-string">"white"</span>
+    <span class="org-builtin">:foreground</span> <span class="org-string">"black"</span> <span class="org-builtin">:font</span> <span class="org-string">"Courier"</span> <span class="org-builtin">:height</span> 180)
 
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgc3f8e1e" class="outline-2">
-<h2 id="orgc3f8e1e"><span class="section-number-2">17.</span> nyst</h2>
-<div class="outline-text-2" id="text-17">
+<div id="outline-container-orgaf930b8" class="outline-2">
+<h2 id="orgaf930b8"><span class="section-number-2">19.</span> nyst</h2>
+<div class="outline-text-2" id="text-19">
 <ul class="org-ul">
 <li><a href="https://ag91.github.io/blog/2021/10/25/nyxt-on-macos/a">Nyxt on MacOS!</a><br /></li>
-<li><a href="https://github.com/incidentist/homebrew-nyxt">Dan&rsquo;s Nyxt Homebrew</a><br /></li>
+<li><a href="https://github.com/incidentist/homebrew-nyxt">Dan's Nyxt Homebrew</a><br /></li>
 <li>First upgrade Xcode and try brew install nyxt again<br /></li>
 <li><a href="https://terminalroot.com/nyxt-an-emacs-style-browser-made-with-common-lisp/">Nyxt, an Emacs-style browser made with Common Lisp</a><br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org552a59a" class="outline-2">
-<h2 id="org552a59a"><span class="section-number-2">18.</span> Jupyter</h2>
-<div class="outline-text-2" id="text-18">
+<div id="outline-container-org57339b2" class="outline-2">
+<h2 id="org57339b2"><span class="section-number-2">20.</span> Jupyter</h2>
+<div class="outline-text-2" id="text-20">
 <ul class="org-ul">
 <li><a href="https://necromuralist.github.io/posts/jupyter-emacs-sessions/">Jupyter-Emacs Sessions with org-mode</a><br /></li>
 <li><a href="https://github.com/emacs-jupyter/jupyter">emacs-jupyter</a><br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org3bfa1da" class="outline-2">
-<h2 id="org3bfa1da"><span class="section-number-2">19.</span> Doom</h2>
-<div class="outline-text-2" id="text-19">
+<div id="outline-container-org94c73b4" class="outline-2">
+<h2 id="org94c73b4"><span class="section-number-2">21.</span> Doom</h2>
+<div class="outline-text-2" id="text-21">
 <ul class="org-ul">
 <li><a href="https://www.gtrun.org/custom/config#orgc638040">Doom Config</a><br /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org136f561" class="outline-2">
-<h2 id="org136f561"><span class="section-number-2">20.</span> Resources&#xa0;&#xa0;&#xa0;<span class="tag"><span class="latex">latex</span></span></h2>
-<div class="outline-text-2" id="text-20">
+<div id="outline-container-org94e03e9" class="outline-2">
+<h2 id="org94e03e9"><span class="section-number-2">22.</span> Resources&nbsp;&nbsp;&nbsp<span class="tag"><span class="latex">latex</span></span></h2>
+<div class="outline-text-2" id="text-22">
 <ol class="org-ol">
 <li><a href="http://fanli7.net/a/bianchengyuyan/C__/20130606/365129.html">Emacs to IRC</a><br /></li>
 <li><a href="http://gongyiliao.wordpress.com/2009/12/31/%E7%94%A8emacs-%E4%B8%8A%E6%89%B9%E8%B8%A2%E8%B8%A2/">Emacs to PTT</a><br /></li>
 <li><a href="https://searchcode.com/codesearch/view/47388229/">emacs.d /site-start.d/70-org.el</a><br /></li>
-<li><a href="https://github.com/coldnew/coldnew-emacs/blob/master/config.org">coldnew&rsquo;s emacs</a><br /></li>
+<li><a href="https://github.com/coldnew/coldnew-emacs/blob/master/config.org">coldnew's emacs</a><br /></li>
 <li><a href="http://emacsredux.com">Emacs Redux</a><br /></li>
 <li><a href="http://shelandy.blogspot.tw/2008/01/eamcs.html">O世代的新思維</a><br /></li>
 <li><a href="http://http//tuhdo.github.io/c-ide.html">C/C++ Development Environment for Emacs</a><br /></li>
@@ -905,7 +2337,7 @@ order for this to take effect, you will need to either revert (i.e. reload) the 
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: <a href="https://letranger.github.io/" rel="author">顏永進</a></p>
-<p class="date">Created: 2024-01-10 Wed 11:38</p>
+<p class="date">Created: 2026-12-06 日 00:22</p>
 </div>
 </body>
 </html>

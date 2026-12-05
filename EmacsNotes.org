@@ -11,6 +11,601 @@
 #+end_export
 
 
+* Emacs 簡介
+** Emacs 是什麼
+Emacs 是一個文字編輯器，但更準確的說法是：它是一個「可以用程式改造自己的工作環境」。你在 Emacs 裡按的每一個鍵，背後都是在執行一個用 Emacs Lisp 寫成的函式；這些函式你都看得到原始碼，也都可以改掉、換掉、或自己再寫一個新的。
+
+- 1976 年誕生於 MIT 人工智慧實驗室，最早是 Richard Stallman 與 Guy Steele 等人替 TECO 編輯器整理出來的一組巨集，名字就來自 Editor MACroS。
+- 1985 年 Stallman 發行 GNU Emacs，核心用 C 寫，其餘幾乎全部用 Emacs Lisp 寫，這也是今天大家說的「Emacs」。
+- 它是自由軟體，可以在 macOS、Linux、Windows 上執行，到現在仍持續更新。
+
+#+CAPTION: GNU Emacs 的圖示(作者 Nicolas Petton，GPLv3，取自 [[https://commons.wikimedia.org/wiki/File:EmacsIcon.svg][Wikimedia Commons]])
+#+ATTR_HTML: :width 120
+[[file:images/emacs-icon.png]]
+
+所以學 Emacs 學到的不只是一套快捷鍵，而是一個可以用一輩子、而且會隨著你的需求一起長大的工具。
+
+** Emacs 與 vi：吵了快五十年的「編輯器之戰」
+巧的是，vi 也是 1976 年出生的：Bill Joy 在加州大學柏克萊分校替行編輯器 ex 加上了全螢幕的 visual 模式，就是 vi。1991 年 Bram Moolenaar 發表 Vim (Vi IMproved)，2014 年又有人分支出 Neovim。
+
+兩個編輯器的設計哲學幾乎相反，於是使用者從 1980 年代吵到現在，這場爭論被稱為 editor war(編輯器之戰)：
+
+|          | vi / Vim                           | Emacs                                    |
+|----------+------------------------------------+------------------------------------------|
+| 核心想法 | 模式切換：一般模式下指令、插入模式打字 | 沒有模式：隨時都能打字，指令靠組合鍵      |
+| 風格     | 小而快，只做「編輯」這件事           | 什麼都能做，編輯只是其中一項              |
+| 按鍵     | 單鍵為主，如 =dd= 刪一行           | 組合鍵為主，如 =C-x C-s= 存檔            |
+| 擴充語言 | Vimscript、Lua(Neovim)             | Emacs Lisp                               |
+
+雙方互相取笑的經典說法：
+
+- Vim 使用者說：「Emacs 是一個很棒的作業系統，只可惜少了一個好用的編輯器。」
+- 也有人把 EMACS 解釋成 Eight Megabytes And Constantly Swapping(吃掉 8 MB 記憶體還一直在換頁；在當年 8 MB 是天文數字)，或是 Escape-Meta-Alt-Control-Shift(笑它的組合鍵要把整排修飾鍵都按過一輪)。
+- Emacs 使用者則回敬：vi 只有兩種模式，一種是「一直嗶嗶叫」，另一種是「把你打的字搞得一團亂」。
+- Stallman 還扮成「Emacs 教會」的聖人 St. IGNUcius，宣稱 vi vi vi(羅馬數字的 6-6-6)是「野獸的編輯器」，不過他也補了一句：使用 vi 不算罪過，那是一種苦修。
+
+#+CAPTION: 扮成 St. IGNUcius 的 Richard Stallman，頭上的「光環」是一片舊電腦的磁碟片(攝影 Devashishsethia，公有領域，取自 [[https://commons.wikimedia.org/wiki/File:RMS_iGNUcius_techfest_iitb.JPG][Wikimedia Commons]])
+#+ATTR_HTML: :width 360
+[[file:images/st-ignucius.jpg]]
+
+這些都是玩笑話。現實是兩邊早就互相學習：Emacs 裡有 Evil 可以完整模擬 Vim 的操作，Vim/Neovim 也越來越像一個可程式化的平台。
+
+** 「神的編輯器」與「編輯器之神」
+中文圈流傳一個說法：
+
+#+begin_quote
+Emacs 是神的編輯器，Vim 是編輯器之神。
+#+end_quote
+
+兩句話用的字一樣，意思卻不同，剛好說中兩者的性格：
+
+- *編輯器之神(Vim)* ：在「編輯文字」這件事上，它被認為做到了極致，快、準、手不用離開鍵盤。
+- *神的編輯器(Emacs)* ：它是給「神」用的，意思是只要你夠厲害，它什麼都能變給你；但你得先花時間修煉。
+
+這句話沒有分出輸贏，雙方的使用者都很樂意引用，各取所需。
+
+** 不要問 Emacs 能不能做，要問怎麼用 Emacs 做
+Emacs 社群有一句老話：
+
+#+begin_quote
+Don't ask if Emacs can do it. Ask how to do it with Emacs.
+#+end_quote
+
+因為答案幾乎永遠是「可以」。除了寫程式，很多人在 Emacs 裡做這些事：
+
+- 寫筆記、排行程、做簡報、寫論文(Org mode)
+- 操作 Git(Magit)
+- 開終端機、連到遠端主機改檔案(vterm、TRAMP)
+- 看 PDF、收發信、上 IRC、用 Telegram、逛 PTT
+- 無聊的時候 =M-x tetris= 玩俄羅斯方塊，或 =M-x doctor= 找內建的心理醫師聊天
+
+#+CAPTION: xkcd 第 378 篇〈Real Programmers〉(作者 Randall Munroe，CC BY-NC 2.5，取自 [[https://xkcd.com/378/][xkcd.com/378]])
+#+ATTR_HTML: :width 640
+[[file:images/xkcd378.png]]
+
+這篇漫畫的結尾是：不管你想做什麼，Emacs 早就有一個指令了。漫畫刊出後，Emacs 還真的加進了 =M-x butterfly= 這個指令，你可以自己試試看。
+
+這不是說「所有事都應該在 Emacs 裡做」，而是提醒你：遇到重複又麻煩的工作時，先查查看有沒有人已經寫好套件；沒有的話，你也可以自己寫幾行 Emacs Lisp 解決。
+
+** Emacs 的學習曲線
+網路上有一張很有名的漫畫，比較各種編輯器的學習曲線：記事本(Notepad)一下子就學完、之後是一條平線；Pico 緩緩上升；Visual Studio 爬到山頂後又掉下來；vi 是一面垂直的牆；Emacs 則是一個繞圈圈的螺旋，意思是你會一直學、一直發現新東西，永遠沒有「學完」的一天。
+
+#+CAPTION: Classical learning curves for some common editors(網路上流傳多年的圖，原作者不詳)
+#+ATTR_HTML: :width 520
+[[file:images/editor-learning-curves.jpg]]
+
+對初學者來說，前兩個星期確實不好受：
+
+- 快捷鍵跟平常習慣的不一樣(複製貼上不是 =Ctrl-c= / =Ctrl-v=)。
+- 名詞不一樣：檔案內容叫 buffer、視窗叫 frame、分割區叫 window、貼上叫 yank。
+- 預設的樣子很陽春，要自己設定。
+
+給同學的建議：
+
+1. 先跑一次內建教學：按 =C-h t= (先按 Ctrl-h，放開，再按 t)，大約 30 分鐘。
+2. 一開始只要會這幾個鍵就能工作：
+   | 按鍵      | 功能             |
+   |-----------+------------------|
+   | =C-x C-f= | 開檔             |
+   | =C-x C-s= | 存檔             |
+   | =C-g=     | 取消目前的指令   |
+   | =C-/=     | 復原             |
+   | =M-x=     | 用名稱執行指令   |
+   | =C-h k=   | 查某個按鍵做什麼 |
+   | =C-x C-c= | 離開 Emacs       |
+3. 不要一開始就從零寫設定檔。先用別人整理好的設定(例如 [[https://github.com/doomemacs/doomemacs][Doom Emacs]])，能用之後再慢慢改成自己的。
+4. 一次只學一個新功能，用熟了再學下一個。
+
+** 三個讓人留在 Emacs 的功能
+很多人是為了下面其中一個功能才開始用 Emacs，然後就離不開了。
+
+*** Org mode：用純文字管理一切
+#+CAPTION: Org mode 的吉祥物是一隻獨角獸(作者 Greg Newman，GPL，取自 [[https://commons.wikimedia.org/wiki/File:Org-mode-unicorn.svg][Wikimedia Commons]])
+#+ATTR_HTML: :width 120
+[[file:images/org-unicorn.png]]
+
+Org mode 由 Carsten Dominik 在 2003 年開始開發，現在已經內建在 Emacs 裡。它是一種純文字格式(副檔名 =.org=)，加上一整套操作這種格式的功能：
+
+- *大綱筆記* ：用 =*= 開頭當標題，按 =TAB= 收合／展開，長文件也很好整理。
+- *待辦與行程* ：標題前加 =TODO= ，可以排日期、設期限，再用 agenda 彙整成一週行程。
+- *表格* ：用 =|= 畫表格，按 =TAB= 自動對齊，還能像試算表一樣寫公式。
+- *文學式程式設計* ：在筆記裡嵌入程式碼區塊，按 =C-c C-c= 直接執行，結果寫回筆記(支援 Python、C、shell 等多種語言)。
+- *匯出* ：同一份 =.org= 可以匯出成 HTML、PDF(透過 LaTeX)、簡報、Markdown。
+
+你現在看到的這個網頁，就是用 Org mode 寫好後匯出成 HTML 的。
+
+*** Magit：最好用的 Git 介面
+Magit 把 Git 的操作變成一個互動式的畫面：按 =C-x g= 打開狀態頁，接下來每個動作只要按一兩個鍵。
+
+| 按鍵  | 功能                               |
+|-------+------------------------------------|
+| =s=   | 把游標所在的檔案(或某一段修改)加入暫存區 |
+| =u=   | 取消暫存                           |
+| =c c= | commit(寫完訊息按 =C-c C-c= 送出) |
+| =P p= | push                               |
+| =F p= | pull                               |
+| =l l= | 看 log                             |
+| =?=   | 列出所有可用的按鍵                 |
+
+#+CAPTION: Magit 的狀態頁：未暫存的修改、已暫存的修改、最近的 commit 一目了然(取自 [[https://magit.vc/screenshots/][magit.vc]])
+#+ATTR_HTML: :width 600
+[[file:images/magit-status.png]]
+
+它最厲害的地方是可以只挑檔案裡的「某幾行」修改來 commit，而且每一步都看得到實際執行的 Git 指令，所以用 Magit 也是學 Git 的好方法。很多人說自己是「為了 Magit 才裝 Emacs」。
+
+*** TRAMP：把遠端的檔案當成本機的來改
+TRAMP(Transparent Remote Access, Multiple Protocols)內建在 Emacs 裡。開檔的時候把路徑寫成下面的格式，就能直接編輯另一台電腦上的檔案：
+
+#+begin_example
+C-x C-f /ssh:帳號@主機:/路徑/檔名
+#+end_example
+
+- 編輯、存檔的操作跟本機檔案完全一樣，你的設定、快捷鍵、套件都還在，遠端主機不需要安裝任何東西。
+- 在遠端檔案的 buffer 裡開 dired、shell、Magit，也都會自動在遠端執行。
+- 需要管理員權限時可以用 =/sudo::/etc/hosts= 這種寫法。
+
+對要連到學校主機或樹莓派寫程式的同學特別好用。
+
+* 我最常用的套件
+Emacs 本身只是個起點，真正好用的是「套件」(package)：別人寫好、裝上去就多一項功能的程式。這一章介紹我每天在用的套件，每個都說明它做什麼、我怎麼用、怎麼安裝。
+
+** 先看懂兩種安裝方式
+每個套件我都列出兩種裝法，請依你用的 Emacs 選一種。
+
+*** 方式一：Doom Emacs
+[[https://github.com/doomemacs/doomemacs][Doom Emacs]] 是一套整理好的 Emacs 設定，我用的就是它。設定檔放在 =~/.doom.d/= (或 =~/.config/doom/=)，有三個檔案：
+
+| 檔案          | 用途                                     |
+|---------------+------------------------------------------|
+| =init.el=     | 開關 Doom 的「模組」(一個模組＝一組套件加上設定好的預設值) |
+| =packages.el= | 宣告模組以外、你自己想加的套件           |
+| =config.el=   | 你自己的設定                             |
+
+改完 =init.el= 或 =packages.el= 之後，一定要在終端機執行下面的指令，再重開 Emacs：
+
+#+begin_src shell
+doom sync
+#+end_src
+
+*** 方式二：一般的 Emacs
+Emacs 29 之後內建 =use-package=，只要在設定檔 =~/.emacs.d/init.el= 最前面加上這幾行，之後每個套件就能用一小段 =use-package= 安裝並設定：
+
+#+begin_src emacs-lisp
+(require 'package)
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
+(package-initialize)
+(setq use-package-always-ensure t)   ; 沒裝過的套件自動下載
+#+end_src
+
+- [[https://melpa.org][MELPA]] 是最大的 Emacs 套件庫；上面最後一行讓 =use-package= 遇到沒裝過的套件時自動下載。
+- 寫好之後重開 Emacs，或把游標移到那段程式最後面按 =C-x C-e= 立刻執行。
+- 少數套件只放在 GitHub，Emacs 30 可以用 =:vc= 直接從 GitHub 安裝，下面遇到時會寫出來。
+
+*** 這一章的按鍵寫法
+=C-= 是 Ctrl、 =M-= 是 Alt(Mac 上是 Option)。 =C-c o t= 的意思是：先按 Ctrl-c，放開，再按 o，再按 t。
+
+標示「Doom」的按鍵是 Doom 幫你設好的；一般的 Emacs 沒有這些鍵，請用 =M-x= 加上指令名稱執行，或自己綁鍵。另外我沒有開 Doom 的 Evil(模擬 Vim)模組，所以下面都是 Emacs 原生風格的按鍵。
+
+** 筆記與寫作
+*** Org mode
+- *用途* ：筆記、待辦、表格、在筆記裡執行程式碼、匯出成網頁／PDF／簡報。前面的簡介已經介紹過，它是我在 Emacs 裡花最多時間的地方。
+- *我怎麼用* ：
+  | 按鍵                  | 功能                                   |
+  |-----------------------+----------------------------------------|
+  | =TAB=                 | 收合／展開標題；在表格裡跳到下一格並對齊 |
+  | =M-RET=               | 新增同一層的標題或清單項目             |
+  | =S-←= / =S-→=         | 切換 TODO／DONE                        |
+  | =C-c C-c=             | 執行程式碼區塊；在 =#+TBLFM:= 那一行則是重算表格 |
+  | =C-c '=               | 把程式碼區塊開成獨立視窗編輯           |
+  | =C-c C-e h o=         | 匯出成 HTML 並用瀏覽器打開             |
+  | =C-c C-e l o=         | 匯出成 PDF 並打開                      |
+- *安裝* ：
+  - Doom：在 =init.el= 的 =:lang= 底下啟用 =org= 。我的寫法是 =(org +present +pandoc)= ，多了簡報與 pandoc 匯出(可轉成 Word、PowerPoint)。
+  - 一般 Emacs：已經內建，不用安裝。
+- *連結* ：[[https://orgmode.org][orgmode.org]]
+
+*** org-download：把圖片拖進筆記
+- *用途* ：把圖片檔或網頁上的圖直接拖進 org 檔，它會自動把圖存到指定資料夾，並插入圖片連結。
+- *我怎麼用* ：把圖片從 Finder 或瀏覽器拖進 Emacs 視窗；螢幕截圖則是複製到剪貼簿後用 =M-x org-download-clipboard= 貼上。
+- *安裝* ：
+  - Doom：在 =packages.el= 加 =(package! org-download)=，再把下面的設定放進 =config.el= (把 =use-package= 改成 =use-package!=)。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package org-download
+      :hook (org-mode . org-download-enable)
+      :config
+      (setq org-download-method 'directory
+            org-download-image-dir "./images"   ; 圖片存到同一層的 images/
+            org-download-heading-lvl nil))      ; 不要依標題再分子資料夾
+    #+end_src
+  - macOS 要從剪貼簿貼圖，需先安裝 =pngpaste= ： =brew install pngpaste= 。
+- *連結* ：[[https://github.com/abo-abo/org-download][abo-abo/org-download]]
+
+*** org-roam 與 org-roam-ui：卡片盒筆記
+- *用途* ：org-roam 讓每一則筆記都能互相連結，並記錄「誰連到我」(反向連結)，適合累積長期的知識筆記。org-roam-ui 則把所有筆記的連結關係在瀏覽器裡畫成一張可以互動的網狀圖。
+- *我怎麼用* ：
+  | 按鍵                    | 功能                       |
+  |-------------------------+----------------------------|
+  | =C-c n f=               | 找一則筆記(找不到就新增)   |
+  | =C-c n i=               | 在目前位置插入另一則筆記的連結 |
+  | =C-c n l=               | 開關側邊的反向連結視窗     |
+  | =C-c n j=               | 寫今天的日記               |
+  | =M-x org-roam-ui-mode=  | 在瀏覽器打開筆記關聯圖     |
+
+  #+CAPTION: org-roam-ui 畫出的筆記關聯圖，每個點是一則筆記，線是筆記之間的連結(取自 [[https://github.com/org-roam/org-roam-ui][org-roam-ui 的 README]])
+  #+ATTR_HTML: :width 520
+  [[file:images/org-roam-ui.png]]
+- *安裝* ：
+  - Doom：在 =packages.el= 加 =(package! org-roam)= 與 =(package! org-roam-ui)= ，再放設定。(Doom 的 =org= 模組也有 =+roam2= 旗標可以直接開。)
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package org-roam
+      :bind (("C-c n f" . org-roam-node-find)
+             ("C-c n i" . org-roam-node-insert)
+             ("C-c n l" . org-roam-buffer-toggle)
+             ("C-c n j" . org-roam-dailies-capture-today))
+      :config
+      (setq org-roam-directory (expand-file-name "~/notes/roam/"))  ; 筆記放哪裡
+      (org-roam-db-autosync-mode))
+
+    (use-package org-roam-ui
+      :after org-roam
+      :config
+      (setq org-roam-ui-follow t
+            org-roam-ui-update-on-save t))
+    #+end_src
+- *連結* ：[[https://www.orgroam.com][orgroam.com]]、[[https://github.com/org-roam/org-roam-ui][org-roam/org-roam-ui]]
+
+*** valign：讓中英文混排的表格對齊
+- *用途* ：org 的表格是靠「字元數」對齊的，可是中文字和英文字寬度不一樣，混在一起時表格線常常歪掉。valign 改用實際的像素寬度來對齊，表格就整齊了。
+  #+CAPTION: 開啟 valign 之後，中、日、英文混排甚至放了圖片的表格都能對齊(取自 [[https://github.com/casouri/valign][valign 的 README]])
+  #+ATTR_HTML: :width 600
+  [[file:images/valign.png]]
+- *我怎麼用* ：需要時才 =M-x valign-mode= 打開。我沒有設成自動啟用，因為檔案很大時它會讓編輯變慢。只能在圖形介面的 Emacs 使用，終端機裡無效。
+- *安裝* ：
+  - Doom：在 =packages.el= 加 =(package! valign)= 。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package valign
+      :commands (valign-mode))
+    #+end_src
+- *連結* ：[[https://github.com/casouri/valign][casouri/valign]]
+
+** 找東西與打字補全
+*** vertico 與 orderless：好用的選單與搜尋
+- *用途* ：在 Emacs 裡開檔、切換 buffer、執行指令時，下方都會出現一個輸入列(minibuffer)。vertico 把候選項目列成直式清單，邊打邊篩選；orderless 讓你用空白分開好幾個關鍵字、而且不用照順序，例如打 =org exp= 就能找到 =org-export-dispatch= 。
+- *我怎麼用* ：
+  | 按鍵          | 功能                              |
+  |---------------+-----------------------------------|
+  | =M-x=         | 執行指令                          |
+  | =C-x b=       | 切換 buffer                       |
+  | =C-x C-f=     | 開檔( =TAB= 補完、 =DEL= 退回上一層資料夾) |
+  | =C-n= / =C-p= | 在清單裡上下移動                  |
+  | =C-c s d=     | (Doom) 在目前資料夾全文搜尋       |
+  | =C-c s p=     | (Doom) 在整個專案全文搜尋         |
+- *安裝* ：
+  - Doom：在 =init.el= 的 =:completion= 底下啟用 =vertico= (預設就是開的)。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package vertico
+      :init (vertico-mode))
+
+    (use-package orderless
+      :custom (completion-styles '(orderless basic)))
+    #+end_src
+- *連結* ：[[https://github.com/minad/vertico][minad/vertico]]、[[https://github.com/oantolin/orderless][oantolin/orderless]]
+
+*** corfu：打字時跳出的補全選單
+- *用途* ：寫程式時，在游標旁邊跳出候選清單(函式名稱、變數名稱等)，跟 VS Code 的自動完成類似。
+- *我怎麼用* ：照常打字，選單出現後用 =C-n= / =C-p= 選、 =RET= 或 =TAB= 確認、 =C-g= 關掉。
+- *安裝* ：
+  - Doom：在 =init.el= 的 =:completion= 底下啟用 =(corfu +orderless)= 。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package corfu
+      :custom (corfu-auto t)        ; 打字時自動跳出，不用另外按鍵
+      :init (global-corfu-mode))
+    #+end_src
+- *連結* ：[[https://github.com/minad/corfu][minad/corfu]]
+
+** 編輯
+*** multiple-cursors：多個游標同時編輯
+- *用途* ：一次產生好幾個游標，打一次字，所有位置一起改。要把同一個變數名稱改掉、或在好幾行前面加同樣的字時非常快。
+- *我怎麼用* ：先選取一個字，按 =C->= 就會把下一個相同的字也選起來，連按幾次後直接打字，全部一起改；按 =C-g= 結束。
+  | 按鍵          | 功能                         |
+  |---------------+------------------------------|
+  | =C->=         | 往下再選一個相同的字         |
+  | =C-<=         | 往上再選一個相同的字         |
+  | =C-S-c C-S-c= | 選取的每一行各放一個游標     |
+- *安裝* ：
+  - Doom：在 =init.el= 的 =:editor= 底下啟用 =multiple-cursors= ，按鍵要自己綁(如下，放在 =config.el= )。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package multiple-cursors
+      :bind (("C->"         . mc/mark-next-like-this)
+             ("C-<"         . mc/mark-previous-like-this)
+             ("C-S-c C-S-c" . mc/edit-lines)))
+    #+end_src
+- *連結* ：[[https://github.com/magnars/multiple-cursors.el][magnars/multiple-cursors.el]]
+
+*** undo-fu：不會把人搞糊塗的復原
+- *用途* ：Emacs 原本的復原機制很強大但很難懂(「復原」本身也可以被復原)。undo-fu 把它變成大家習慣的「復原／重做」兩個動作；搭配 undo-fu-session 還能在關掉檔案後保留復原紀錄。
+- *我怎麼用* ： =C-/= 復原、 =M-_= 重做。
+- *安裝* ：
+  - Doom：在 =init.el= 的 =:emacs= 底下啟用 =undo= (預設就是開的)。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package undo-fu
+      :bind (("C-/" . undo-fu-only-undo)
+             ("M-_" . undo-fu-only-redo)))
+
+    (use-package undo-fu-session
+      :config (undo-fu-session-global-mode))
+    #+end_src
+- *連結* ：[[https://codeberg.org/ideasman42/emacs-undo-fu][ideasman42/emacs-undo-fu]]
+
+*** yasnippet：打幾個字就展開一整段
+- *用途* ：程式片段(snippet)。先定義好縮寫，之後打縮寫再按 =TAB= ，就展開成一整段固定的內容，游標還會依序跳到要填的位置。
+- *我怎麼用* ：例如我在 org 裡定義了插入圖片用的片段，打 =insimg= 再按 =TAB= 就展開成完整的圖片語法。用 =M-x yas-new-snippet= 可以新增自己的片段。
+- *安裝* ：
+  - Doom：在 =init.el= 的 =:editor= 底下啟用 =snippets= ；自己的片段放在 =~/.doom.d/snippets/= 。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package yasnippet
+      :config (yas-global-mode 1))
+
+    (use-package yasnippet-snippets)   ; 別人整理好的各語言常用片段
+    #+end_src
+- *連結* ：[[https://github.com/joaotavora/yasnippet][joaotavora/yasnippet]]
+
+** 檔案、Git、終端機與遠端
+*** dired：檔案管理員
+- *用途* ：Emacs 內建的檔案管理員，把資料夾內容列成一個可以操作的清單。
+- *我怎麼用* ：
+  | 按鍵      | 功能                                           |
+  |-----------+------------------------------------------------|
+  | =C-x C-j= | 打開目前檔案所在的資料夾                       |
+  | =RET=     | 開檔或進入資料夾                               |
+  | =^=       | 回上一層                                       |
+  | =m= / =u= | 標記／取消標記                                 |
+  | =C= / =R= | 複製／搬移或改名                               |
+  | =d= 再 =x= | 標記刪除，再執行刪除                           |
+  | =+=       | 新增資料夾                                     |
+  | =C-x C-q= | 把清單變成可編輯的文字，直接改檔名，改完按 =C-c C-c= 一次套用 |
+  最後一個功能最神奇：可以搭配多游標或搜尋取代，一次改幾十個檔名。
+- *安裝* ：
+  - Doom：在 =init.el= 的 =:emacs= 底下啟用 =dired= (預設就是開的，會加上顏色與圖示)。
+  - 一般 Emacs：已經內建，不用安裝。
+
+*** Magit：Git 介面
+- *用途* ：前面的簡介已經介紹過，用按鍵操作 Git。
+- *我怎麼用* ： =C-x g= 或 =C-c v g= (Doom) 打開狀態頁，接著 =s= 暫存、 =c c= commit、 =P p= push；忘記按鍵就按 =?= 。
+- *安裝* ：
+  - Doom：在 =init.el= 的 =:tools= 底下啟用 =magit= 。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package magit
+      :bind ("C-x g" . magit-status))
+    #+end_src
+  - 電腦要先裝好 Git。
+- *連結* ：[[https://magit.vc][magit.vc]]
+
+*** vterm：Emacs 裡的終端機
+- *用途* ：在 Emacs 視窗裡開一個完整的終端機，速度快，一般終端機能跑的程式幾乎都能跑。寫程式時不用切換視窗就能下指令。
+- *我怎麼用* ： =C-c o t= (Doom) 在下方開關終端機； =C-x o= 在程式碼和終端機之間切換。
+- *安裝* ：
+  - 先安裝編譯需要的工具(macOS)： =brew install cmake libtool= 。第一次啟動時它會問要不要編譯，回答 yes。
+  - Doom：在 =init.el= 的 =:term= 底下啟用 =vterm= 。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package vterm
+      :commands (vterm))
+    #+end_src
+  - Windows 不支援 vterm，可以改用內建的 =M-x eshell= 或 =M-x shell= 。
+- *連結* ：[[https://github.com/akermu/emacs-libvterm][akermu/emacs-libvterm]]
+
+*** TRAMP：編輯遠端主機上的檔案
+- *用途* ：前面的簡介已經介紹過，把遠端檔案當成本機檔案來編輯。
+- *我怎麼用* ： =C-x C-f= 之後輸入 =/ssh:= 再按 =TAB= ，就會列出 =~/.ssh/config= 裡設定好的主機讓你選，接著一層一層瀏覽遠端的資料夾。常連的主機建議先寫進 =~/.ssh/config= ，並設定好 SSH 金鑰，就不用每次打密碼。
+- *安裝* ：已經內建，Doom 和一般 Emacs 都不用安裝。想把預設連線方式設成 ssh 可以加一行：
+  #+begin_src emacs-lisp
+  (setq tramp-default-method "ssh")
+  #+end_src
+- *連結* ：[[https://www.gnu.org/software/tramp/][TRAMP 官方手冊]]
+
+*** pdf-tools：在 Emacs 裡看 PDF
+- *用途* ：取代 Emacs 內建、畫質不好的 PDF 檢視功能。可以搜尋、畫重點、加註解；用 org 或 LaTeX 匯出 PDF 後直接在旁邊的視窗預覽。
+- *我怎麼用* ：用 =C-x C-f= 打開 PDF 檔就會自動啟用。 =n= / =p= 換頁、 =+= / =-= 縮放、 =C-s= 搜尋。
+- *安裝* ：
+  - 先安裝編譯需要的函式庫(macOS)： =brew install poppler automake= 。
+  - Doom：在 =init.el= 的 =:tools= 底下啟用 =pdf= 。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package pdf-tools
+      :config (pdf-tools-install))   ; 第一次會編譯，需要等一下
+    #+end_src
+- *連結* ：[[https://github.com/vedang/pdf-tools][vedang/pdf-tools]]
+
+** 寫 Python
+*** eglot + pyright + ruff：把 Emacs 變成 Python IDE
+- *用途* ：這是三樣東西的組合。
+  - *eglot* ：Emacs 內建的 LSP 用戶端，負責跟「語言伺服器」溝通，提供跳到定義、即時錯誤提示、改名等功能。
+  - *pyright* ：Python 的語言伺服器，真正分析你程式碼的是它。
+  - *ruff* ：Python 的排版與檢查工具，透過 apheleia 這個套件在 Emacs 裡呼叫。
+- *我怎麼用* ：
+  | 按鍵          | 功能                               |
+  |---------------+------------------------------------|
+  | =M-.= / =M-,= | 跳到定義／跳回原處                 |
+  | =M-?=         | 列出所有用到這個函式或變數的地方   |
+  | =C-c c r=     | (Doom) 改名，所有用到的地方一起改  |
+  | =C-c c a=     | (Doom) 套用自動修正建議            |
+  | =C-c c f=     | (Doom) 排版目前的檔案              |
+  我另外寫了一小段函式，按 =F5= 就存檔並在下方的 vterm 執行目前的 Python 檔。
+- *安裝* ：
+  - 先在終端機安裝外部工具： =pip install pyright ruff= 。
+  - Doom：在 =init.el= 啟用三個模組： =:tools= 底下的 =(lsp +eglot)= 、 =:lang= 底下的 =(python +lsp +pyright)= 、 =:editor= 底下的 =format= 。再把排版工具指定成 ruff：
+    #+begin_src emacs-lisp
+    (after! apheleia
+      (dolist (mode '(python-mode python-ts-mode))
+        (setf (alist-get mode apheleia-mode-alist) '(ruff-isort ruff))))
+    #+end_src
+  - 一般 Emacs：eglot 已經內建(Emacs 29 起)，只要設定開 Python 檔時自動啟動，再裝 apheleia：
+    #+begin_src emacs-lisp
+    (add-hook 'python-mode-hook #'eglot-ensure)
+
+    (use-package apheleia
+      :bind ("C-c f" . apheleia-format-buffer)
+      :config
+      (setf (alist-get 'python-mode apheleia-mode-alist) '(ruff-isort ruff)))
+    #+end_src
+- *連結* ：[[https://github.com/joaotavora/eglot][eglot]]、[[https://github.com/microsoft/pyright][pyright]]、[[https://docs.astral.sh/ruff/][ruff]]、[[https://github.com/radian-software/apheleia][apheleia]]
+
+** AI 輔助
+這三個套件都需要另外申請帳號或 API 金鑰。金鑰 *不要* 直接寫在設定檔裡(設定檔常常會被放上 GitHub)，請放在 =~/.authinfo.gpg= 這類加密檔案，或設成環境變數。
+
+*** copilot：AI 程式碼補全
+- *用途* ：GitHub Copilot。寫程式時用灰色字預先顯示它猜你接下來要打的內容，覺得對就按鍵接受。
+- *我怎麼用* ：
+  | 按鍵          | 功能                   |
+  |---------------+------------------------|
+  | =TAB=         | 接受整段建議           |
+  | =C-TAB=       | 只接受下一個字         |
+  | =C-n= / =C-p= | 看下一個／上一個建議   |
+- *安裝* ：
+  - 需要 GitHub Copilot 的使用資格(通過 GitHub Education 驗證的學生可以免費使用)，電腦要先裝 Node.js。
+  - Doom：在 =packages.el= 加：
+    #+begin_src emacs-lisp
+    (package! copilot
+      :recipe (:host github :repo "copilot-emacs/copilot.el" :files ("*.el" "dist")))
+    #+end_src
+  - 一般 Emacs(Emacs 30)：
+    #+begin_src emacs-lisp
+    (use-package copilot
+      :vc (:url "https://github.com/copilot-emacs/copilot.el" :rev :newest :branch "main")
+      :hook (prog-mode . copilot-mode)
+      :bind (:map copilot-completion-map
+                  ("<tab>"   . copilot-accept-completion)
+                  ("TAB"     . copilot-accept-completion)
+                  ("C-<tab>" . copilot-accept-completion-by-word)
+                  ("C-n"     . copilot-next-completion)
+                  ("C-p"     . copilot-previous-completion)))
+    #+end_src
+  - 裝好後執行一次 =M-x copilot-install-server= ，再 =M-x copilot-login= 登入 GitHub。
+- *連結* ：[[https://github.com/copilot-emacs/copilot.el][copilot-emacs/copilot.el]]
+
+*** claude-code：在 Emacs 裡用 Claude Code
+- *用途* ：Claude Code 是 Anthropic 的命令列 AI 程式助理，可以讀你的專案、改檔案、執行指令。這個套件把它放進 Emacs 的視窗裡，還能把目前選取的程式碼或錯誤訊息直接送給它。
+- *我怎麼用* ：在專案裡執行 =M-x claude-code= 開啟對話視窗。其他指令都以 =claude-code-= 開頭，用 =M-x= 輸入 =claude-code= 就能看到全部。
+- *安裝* ：
+  - 電腦要先裝好 Claude Code 命令列工具並登入。它在 Emacs 裡需要一個終端機套件，預設用 [[https://codeberg.org/akib/emacs-eat][eat]]，所以要一起裝。
+  - Doom：在 =packages.el= 加：
+    #+begin_src emacs-lisp
+    (package! eat)
+    (package! claude-code
+      :recipe (:host github :repo "stevemolitor/claude-code.el" :files ("*.el")))
+    #+end_src
+    再到 =config.el= 加：
+    #+begin_src emacs-lisp
+    (use-package! claude-code
+      :hook (doom-first-buffer . claude-code-mode))
+    #+end_src
+  - 一般 Emacs(Emacs 30)：
+    #+begin_src emacs-lisp
+    (use-package eat)
+
+    (use-package claude-code
+      :vc (:url "https://github.com/stevemolitor/claude-code.el" :rev :newest)
+      :config (claude-code-mode))
+    #+end_src
+- *連結* ：[[https://github.com/stevemolitor/claude-code.el][stevemolitor/claude-code.el]]
+
+*** aidermacs：在 Emacs 裡用 Aider
+- *用途* ：[[https://aider.chat][Aider]] 是另一套命令列 AI 程式助理，特色是可以自己選要用哪一家的模型，而且每次修改都會自動做成一個 Git commit，不滿意隨時可以退回。aidermacs 是它的 Emacs 介面。
+- *我怎麼用* ： =C-c a= 叫出選單，選單上會列出所有功能和對應的按鍵。
+- *安裝* ：
+  - 電腦要先裝好 aider 命令列工具，並準備好模型的 API 金鑰。
+  - Doom：在 =packages.el= 加：
+    #+begin_src emacs-lisp
+    (package! aidermacs
+      :recipe (:host github :repo "MatthewZMD/aidermacs"))
+    #+end_src
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package aidermacs
+      :bind (("C-c a" . aidermacs-transient-menu))
+      :custom
+      (aidermacs-default-chat-mode 'architect)
+      (aidermacs-default-model "sonnet"))
+    #+end_src
+- *連結* ：[[https://github.com/MatthewZMD/aidermacs][MatthewZMD/aidermacs]]
+
+** 其他
+*** telega：在 Emacs 裡用 Telegram
+- *用途* ：功能完整的 Telegram 用戶端。「不要問 Emacs 能不能做」的最佳示範之一。
+- *我怎麼用* ： =M-x telega= 開啟，第一次會要求輸入手機號碼和驗證碼登入。
+- *安裝* ：這是這份清單裡最難裝的一個，因為它需要 Telegram 官方的 TDLib 函式庫，而且版本要對得上。
+  - macOS： =brew install tdlib= ；第一次啟動時它會問要不要編譯 =telega-server= ，回答 yes。編譯失敗的話，官方手冊有改用 Docker 的做法。
+  - Doom：在 =packages.el= 加 =(package! telega)= 。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package telega
+      :commands (telega))
+    #+end_src
+- *連結* ：[[https://github.com/zevlg/telega.el][zevlg/telega.el]]
+
+*** keyfreq：統計你最常用的指令
+- *用途* ：在背景記錄你執行過的每一個指令和次數。用一陣子之後看統計，就知道自己時間花在哪裡、哪些常用指令該綁一個更順手的鍵。這一章的套件清單，就是參考它的統計整理出來的。
+- *我怎麼用* ： =M-x keyfreq-show= 看統計表。
+- *安裝* ：
+  - Doom：在 =packages.el= 加 =(package! keyfreq)= ，再放設定。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package keyfreq
+      :config
+      (keyfreq-mode 1)
+      (keyfreq-autosave-mode 1))   ; 定時把統計存檔
+    #+end_src
+- *連結* ：[[https://github.com/dacap/keyfreq][dacap/keyfreq]]
+
+*** beacon：游標跑去哪了？
+- *用途* ：每次畫面捲動或切換視窗後，游標所在的位置會閃過一道漸層的光，讓你一眼找到游標。功能很小，但很有趣，上課投影時也方便同學跟上我在看哪一行。
+  #+CAPTION: beacon 的效果(取自 [[https://github.com/Malabarba/beacon][beacon 的 README]])
+  #+ATTR_HTML: :width 600
+  [[file:images/beacon.gif]]
+- *我怎麼用* ：開了就自動生效；也可以用 =M-x beacon-blink= 手動閃一下。
+- *安裝* ：
+  - Doom：在 =packages.el= 加 =(package! beacon)= ，再放設定。
+  - 一般 Emacs：
+    #+begin_src emacs-lisp
+    (use-package beacon
+      :config
+      (setq beacon-size 50              ; 光條的長度
+            beacon-blink-delay 0.7      ; 停留多久後開始消失(秒)
+            beacon-color "#286a99")     ; 顏色
+      (beacon-mode 1))
+    #+end_src
+- *連結* ：[[https://github.com/Malabarba/beacon][Malabarba/beacon]]
+
 * Key-binds
 ** tramp
 - open file: c-x-f /sshx:user@ip
